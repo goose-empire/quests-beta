@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+
+    // особисті дані: лише сам гравець
+    match /users/{uid} {
+      allow read, write: if signed() && request.auth.uid == uid;
+    }
+    match /users/{uid}/{rest=**} {
+      allow read, write: if signed() && request.auth.uid == uid;
+    }
+
+    // co-op список: документ coop/{lid}
+    //   owner — хто створив; members — {uid: {n, c, at, via}}; mids — ті самі uid масивом (для запиту);
+    //   blocked — кого видалили; code — чинне посилання; list — сам список (JSON-рядок)
+    match /coop/{lid} {
+      function me() { return request.auth.uid; }
+      function isMem() { return me() in resource.data.mids; }
+      function isOwner() { return resource.data.owner == me(); }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      function memDiff() { return request.resource.data.members.diff(resource.data.members); }
+      function midsOk() { return request.resource.data.mids.toSet() == request.resource.data.members.keys().toSet(); }
+      function inv() { return /databases/$(database)/documents/inv/$(request.resource.data.members[me()].via); }
+
+      // неіснуючий документ читати можна — так колишній гравець дізнається, що co-op завершено
+      allow read: if signed() && (resource == null || isMem());
+      allow create: if signed() && request.resource.data.owner == me()
+        && request.resource.data.members.keys().hasOnly([me()]) && midsOk();
+      allow update: if signed() && midsOk() && request.resource.data.members.size() <= 10 && (
+        // власник: усе, крім зміни власника
+        (isOwner() && request.resource.data.owner == resource.data.owner)
+        // гравець: сам список, своє ім'я, або вийти
+        || (isMem() && !isOwner()
+            && changed().hasOnly(['list', 'mod', 'by', 'members', 'mids'])
+            && memDiff().affectedKeys().hasOnly([me()]))
+        // вступ за чинним посиланням
+        || (!isMem()
+            && !(me() in resource.data.get('blocked', {}))
+            && changed().hasOnly(['members', 'mids'])
+            && memDiff().addedKeys() == [me()].toSet()
+            && memDiff().changedKeys().size() == 0
+            && memDiff().removedKeys().size() == 0
+            && exists(inv())
+            && get(inv()).data.lid == lid)
+      );
+      allow delete: if signed() && isOwner();
+
+      // хто зараз у списку
+      match /pres/{uid} {
+        function parent() { return get(/databases/$(database)/documents/coop/$(lid)).data; }
+        allow read: if signed() && request.auth.uid in parent().mids;
+        allow write: if signed() && request.auth.uid == uid && request.auth.uid in parent().mids;
+        allow delete: if signed() && (request.auth.uid == uid || parent().owner == request.auth.uid);
+      }
+    }
+
+    // запрошення: inv/{code} → {lid, owner, on (ім'я власника), t (назва), cat, n, open, pv}
+    // прочитати можна лише за відомим кодом, переглянути всі — ні
+    match /inv/{code} {
+      allow get: if signed();
+      allow create, update: if signed() && request.resource.data.owner == request.auth.uid
+        && get(/databases/$(database)/documents/coop/$(request.resource.data.lid)).data.owner == request.auth.uid;
+      allow delete: if signed() && resource.data.owner == request.auth.uid;
+    }
+  }
+}
