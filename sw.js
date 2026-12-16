@@ -5,7 +5,8 @@ const CORE = ['./', './index.html', './manifest.webmanifest', './sync.js', './fi
 const EXTRA = ['./icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/maskable-512-v3.png', './icons/apple-touch-icon-v3.png', './icons/favicon-32-v3.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE).then(() => Promise.all(EXTRA.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
+  // cache:'reload' — повз HTTP-кеш браузера, інакше одразу після деплою можна закешувати стару версію
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))).then(() => Promise.all(EXTRA.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(async ks => {
@@ -28,7 +29,8 @@ self.addEventListener('fetch', e => {
   const own = u.origin === self.location.origin;
   // Сторінка й код застосунку: спершу мережа (щоб оновлення приходили), без мережі — кеш
   if (r.mode === 'navigate' || (own && /(\.html|\.js|\.webmanifest|\/)$/.test(u.pathname))) {
-    e.respondWith(fetch(r).then(res => put(r, res))
+    // no-cache: браузер щоразу перепитує сервер, чи файл не змінився (GitHub Pages тримає кеш до 10 хв)
+    e.respondWith(fetch(r.mode === 'navigate' ? new Request(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(r, { cache: 'no-cache' })).then(res => put(r, res))
       .catch(() => caches.match(r).then(m => m || caches.match('./index.html'))));
     return;
   }

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BETA · Quests Wanted</title>
-<meta name="description" content="Кожна справа — квест. Кожен квест — драйв. Список справ з XP, рівнями й босами — на телефоні й компі.">
+<title>Quests Wanted</title>
+<meta name="description" content="Виконуй буденні справи як цікаві квести — з рангами, XP і босами. На телефоні й компі.">
 <link rel="canonical" href="https://questswanted.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quests Wanted">
-<meta property="og:title" content="Quests Wanted — кожна справа це квест">
-<meta property="og:description" content="Кожна справа — квест. Кожен квест — драйв. Список справ з XP, рівнями й босами — на телефоні й компі.">
+<meta property="og:title" content="Quests Wanted — списки звичайних справ як незвичайні квести">
+<meta property="og:description" content="Виконуй буденні справи як цікаві квести — з рангами, XP і босами. На телефоні й компі.">
 <meta property="og:url" content="https://questswanted.app/">
 <meta property="og:image" content="https://questswanted.app/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quests Wanted">
-<meta name="twitter:description" content="Кожна справа — квест. Кожен квест — драйв. Список справ з XP, рівнями й босами — на телефоні й компі.">
+<meta name="twitter:description" content="Виконуй буденні справи як цікаві квести — з рангами, XP і босами. На телефоні й компі.">
 <meta name="twitter:image" content="https://questswanted.app/og.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
@@ -312,94 +312,6 @@ button.hico::after{content:"";position:absolute;right:-6px;bottom:-6px;width:16p
 .menu .sw{margin-left:auto;flex:none;width:40px;height:22px;border:2px solid #55553f;position:relative;background:#000}
 .menu .sw i{position:absolute;top:2px;left:2px;width:14px;height:14px;background:#55553f;transition:transform .2s,background .2s}
 .menu [aria-checked=true] .sw{border-color:var(--a)}.menu [aria-checked=true] .sw i{transform:translateX(18px);background:var(--a);box-shadow:var(--glow)}
-/* ---- co-op ---- */
-.hmid{flex:1;min-width:0;display:flex;flex-direction:column}
-.hmid .title{flex:none}
-.havs{position:relative;align-self:flex-start;display:flex;align-items:center;margin:-2px 0 6px;padding:0}
-.havs[hidden]{display:none}
-.havs::after{content:"";position:absolute;inset:-10px -8px}
-.hm{position:relative;flex:none;width:32px;height:44px;display:grid;place-items:center;align-content:center;gap:4px}
-.hm::after{content:"";position:absolute;inset:0 -6px}
-.hm i{display:block;width:5px;height:5px;background:#f2efe6;box-shadow:1px 1px 0 #000}
-.hm[aria-expanded=true] i{background:var(--a);box-shadow:0 0 6px var(--a)}
-.av{flex:none;position:relative;display:inline-grid;place-items:center;width:20px;height:20px;font:800 12px/1 var(--mono);font-stretch:75%;color:#120c03;background:var(--c);box-shadow:0 0 0 2px #0a0a08;text-shadow:none}
-.av.big{width:36px;height:36px;font-size:17px}
-.av.more{--c:#2a2a22;color:#f2efe6;font-size:11px}
-.avs{display:inline-flex;align-items:center;isolation:isolate}.avs .av+.av{margin-left:-4px}
-.av.live::before{content:"";position:absolute;inset:-5px;z-index:-1;background:var(--c);filter:blur(6px);opacity:.7;animation:avlive 1.6s ease-in-out infinite}
-@keyframes avlive{50%{opacity:.15}}
-.lm:has(.avs){display:flex;align-items:center;gap:8px}
-.lm .av{width:18px;height:18px;font-size:11px}
-.ico{position:relative}
-.ico .new{position:absolute;top:-7px;right:-7px;width:12px;height:12px;background:var(--c);box-shadow:0 0 0 2px #000,0 0 8px var(--c);animation:newin .4s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes newin{from{transform:scale(0)}}
-.it .by{flex:none;align-self:center;margin:0 4px 0 2px}
-.it.dn .by .av{opacity:.75}
-.it.fresh{isolation:isolate}
-.it.fresh::before{content:"";position:absolute;inset:2px 0;z-index:-1;background:linear-gradient(90deg,var(--c),#0000 85%);opacity:0;animation:cofresh 2.6s ease-out both;animation-delay:var(--d,0s);pointer-events:none}
-@keyframes cofresh{0%{opacity:.5}100%{opacity:0}}
-.it.held .tx{text-decoration:line-through;color:#b49a6a}
-.it.held .cb span{background:#6b4a14;border-color:#6b4a14;box-shadow:none}
-.ctx.pop{animation:ctxpop .3s cubic-bezier(.3,1.6,.5,1)}
-@keyframes ctxpop{from{transform:scale(.85);opacity:0}}
-.ctx .av{width:18px;height:18px;font-size:11px;margin-right:6px;vertical-align:0}
-.ctx b{color:#fff3d1}
-.menu .badge{margin-left:auto;font-size:13px;color:var(--dim)}
-.menu button.on2 svg{filter:drop-shadow(0 0 3px var(--a))}
-.menu button.danger{color:#ff8a6b}.menu button.danger svg{color:#ff8a6b}
-.menu button.sure{background:#ff6b4a;color:#120c03}.menu button.sure svg{color:#120c03}
-.menu .mhelp2{display:block;padding:0 12px 10px 44px;font-size:13px;color:var(--dim);max-width:280px}
-.menu .mhelp2[hidden]{display:none}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* аркуш co-op */
-.copan .cband{gap:10px}.copan .cbi{flex:none;display:grid;place-items:center}.copan .cbi svg{width:22px;height:22px}.copan #coT{flex:1;min-width:0}
-.cobody{max-height:min(70dvh,560px);overflow:auto;padding:4px 2px 2px;font-size:13px;color:#cfcab8}
-.cobody p{margin:12px 2px}
-.cobody .lnk{display:flex;align-items:center;gap:10px;min-height:48px;padding-left:12px;margin:0 0 6px;background:#000;border:1px dashed #8f5c1a;color:var(--a);font-weight:700;overflow:hidden}
-.cobody .lnk svg{flex:none;width:18px;height:18px}.cobody .lnk span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cobody .lnk .rl{flex:none;width:44px;height:46px;display:grid;place-items:center;color:#8a8670;border-left:1px dashed #8f5c1a}.cobody .lnk .rl svg{width:20px;height:20px}
-.cobody .lst{margin:0 2px 12px;color:var(--dim)}
-.crow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.cbt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 12px;font-weight:800;font-size:13px;text-transform:uppercase;border:2px solid var(--a);color:var(--a);text-align:center}
-.cbt.pri{background:var(--a);color:#120c03}.cbt.ghost{border-color:#55553f;color:#cfcab8}.cbt.sm{min-height:40px;padding:0 10px}
-.cbt.danger{border-color:#8a3a2a;color:#ff8a6b}.cbt.danger.sure,.cbt.sure{background:#ff6b4a;border-color:#ff6b4a;color:#120c03}
-.cbt.full{width:100%;margin-top:14px}.cbt:disabled{opacity:.35}
-.cobody .fine{margin:12px 2px 0;color:var(--dim)}.fine.warn{color:#ff8a6b}
-.cobody .gl{display:flex;align-items:baseline;gap:8px;margin:18px 2px 6px;font-weight:800;color:var(--a);text-transform:uppercase}.cobody .gl s{text-decoration:none;color:var(--dim)}
-.mem{list-style:none;margin:0;padding:0}
-.mem li{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid #2a2a22}.mem li:first-child{border-top:0}
-.mem .nm{flex:1;min-width:0;line-height:1.3}.mem .nm b{display:block;color:#f2efe6;font-size:14px;overflow-wrap:anywhere}.mem .nm small{color:var(--dim)}
-.mem .sc{flex:none;text-align:right;font-weight:800;font-stretch:75%;font-size:16px;color:#f2efe6;line-height:1.1}.mem .sc small{display:block;font-size:12px;font-weight:600;color:var(--dim);font-stretch:87.5%}
-.mem .rm{flex:none;min-width:40px;height:40px;display:grid;place-items:center;padding:0 8px;color:#8a8670;border:1px solid #2f2f28;font-weight:800;font-size:12px;text-transform:uppercase}
-.mem .rm svg{width:16px;height:16px}.mem .rm.ed{border-color:transparent}.mem .rm.sure{background:#ff6b4a;border-color:#ff6b4a;color:#120c03}
-.mem .wait{opacity:.6}
-.nmin{width:100%;min-height:36px;font:inherit;font-stretch:inherit;font-weight:700;color:#fff3d1;background:#000;border:0;border-bottom:2px solid var(--a);outline:none;padding:0 2px}
-.relc{margin:0 0 10px;padding:10px 12px;border:1px dashed #8a3a2a;background:#140806}.relc p{margin:0 0 10px;color:#e8e6dc}
-/* вступ */
-.joinov{position:fixed;inset:0;z-index:44;display:none;align-items:center;justify-content:center;background:radial-gradient(80% 50% at 50% 35%,#3a1d3366,transparent 70%),#000f}
-.joinov.show{display:flex;animation:jfade .25s ease both}
-@keyframes jfade{from{opacity:0}}
-.jin{width:min(440px,100%);padding:20px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;text-align:center;font-size:13px;color:#cfcab8}
-.jin .stamp{align-self:center;display:inline-block;margin-bottom:18px;padding:4px 10px 3px;font-size:13px;font-weight:800;letter-spacing:.12em;color:#120c03;background:#ff6ad5;transform:skewX(-10deg) rotate(-3deg);box-shadow:0 0 0 2px #000,0 0 0 3px #ff6ad5,0 0 14px #ff6ad588}
-.jin .stamp span{display:block;transform:skewX(10deg)}.jin .stamp.dead{background:#8a8670;box-shadow:0 0 0 2px #000,0 0 0 3px #8a8670}
-.jin h2{margin:0 0 16px;font-size:20px;font-stretch:75%;font-weight:800;line-height:1.25;color:#f2efe6;text-shadow:2px 2px 0 #000;text-transform:uppercase}
-.jin h2 em{font-style:normal;color:#ff6ad5}
-.jin p{margin:0 0 16px}
-.jcard{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px;text-align:left;background:var(--scan),linear-gradient(90deg,#191104,#0a0703);border:1px solid var(--line)}
-.jcard .jt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.jcard b{font-weight:700;font-stretch:75%;text-transform:uppercase;color:var(--ink);overflow-wrap:anywhere}
-.jcard small{color:var(--dim)}.jcard .pv{color:#cfcab8}
-.jbtns{display:grid;gap:8px}
-.jin .gnote{margin:12px 0 0;color:var(--dim)}
-.spin{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;color:#cfcab8;font-weight:700}
-.spin i{width:14px;height:14px;background:var(--a);animation:spn .8s linear infinite}
-@keyframes spn{to{transform:rotate(360deg)}}
-/* картки на головній */
-.invc{display:flex;align-items:center;gap:10px;margin:0 6px 12px;padding:10px 6px 10px 12px;background:var(--diag),linear-gradient(90deg,#3a1d33,#120c10);border:1px solid #7a3a6a;animation:sgin .35s ease both}
-.invc .ib{flex:1;min-width:0;font-size:13px;line-height:1.4;color:#e8e6dc}.invc .ib b{color:#fff}
-.invc .cbt.pk{border-color:#ff6ad5;background:#ff6ad5;color:#120c03}
-.invc.gone{background:var(--diag),linear-gradient(90deg,#2a2a22,#121210);border-color:#55553f}
-.invc.gone .cbt{background:#e8e6dc;border-color:#e8e6dc;color:#000}
-.invc .x{flex:none;width:36px;height:40px;display:grid;place-items:center;color:#a58aa0}.invc .x svg{width:18px;height:18px}
 .menu .mhelp{display:block;padding:0 12px 10px 44px;font-size:12px;color:var(--dim);max-width:280px}.menu .mhelp[hidden]{display:none}
 .pinb{flex:none;width:48px;display:grid;place-items:center;color:#6d5a37}
 .pinb svg{width:22px;height:22px}
@@ -418,7 +330,6 @@ button.hico::after{content:"";position:absolute;right:-6px;bottom:-6px;width:16p
 <section class="view" id="home">
   <div class="head"><div class="hico"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></div><div class="htitle" data-t="myLists">Мої списки</div><button class="hb" id="viewT" aria-label="Вигляд списків"></button></div>
   <div class="inst" id="instBar" hidden><span data-t="instTxt">Встанови Quests Wanted як застосунок — з іконкою і без браузера.</span><button id="instBtn" data-t="instBtn">Встановити</button></div>
-  <div id="homeCards"></div>
   <div class="welc" id="welc" hidden></div>
   <ul class="lists" id="lists"></ul>
 </section>
@@ -436,14 +347,14 @@ button.hico::after{content:"";position:absolute;right:-6px;bottom:-6px;width:16p
 .it.chk .cb svg,.done .cb svg{stroke-dashoffset:0}
 .done .cb span{background:#6b4a14;border-color:#6b4a14;box-shadow:none}
 .body{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.tx{flex:none;width:100%;border:0;background:none;resize:none;outline:none;padding:11px 0;font-size:14px;line-height:22px;min-height:44px;overflow:hidden;display:block;caret-color:var(--a)}
-.tx::placeholder{color:#a58a5888}
 .body{position:relative}
 .it.lk:not(.ed) .tx{position:absolute;left:0;top:0;width:100%;opacity:0;pointer-events:none}
 .txv{width:100%;padding:11px 0;font-size:14px;line-height:22px;min-height:44px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
 .it.lk.ed .txv{display:none}
 .txv a{color:#ffd27a;text-decoration:underline;text-decoration-color:#ffb02e99;text-underline-offset:3px;text-decoration-thickness:1px}
 .done .txv,.it.held .txv{color:#7d6842;text-decoration:line-through}.done .txv a{color:#a58a58}
+.tx{flex:none;width:100%;border:0;background:none;resize:none;outline:none;padding:11px 0;font-size:14px;line-height:22px;min-height:44px;overflow:hidden;display:block;caret-color:var(--a)}
+.tx::placeholder{color:#a58a5888}
 .done .tx{color:#7d6842;text-decoration:line-through}
 @media (hover:hover) and (pointer:fine){
   .tx,.txv{font-size:13.5px;line-height:21px;padding:8px 0;min-height:37px}
@@ -534,15 +445,11 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
 </style>
 <section class="view" id="listv" hidden>
 <main class="card" id="card">
-  <div class="head"><button class="hico" id="catBtn" data-ta="catAria" aria-label="Категорія списку"></button><div class="hmid"><textarea class="title" id="title" rows="1" maxlength="80" data-tp="titlePh" data-ta="titlePh" placeholder="Назва списку" aria-label="Назва списку"></textarea><button class="havs" id="hAv" hidden></button></div><span class="ind" id="hInd" role="img"></span><button class="hm" id="moreL" data-ta="moreAria" aria-label="Дії зі списком" aria-haspopup="menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <div class="head"><button class="hico" id="catBtn" data-ta="catAria" aria-label="Категорія списку"></button><textarea class="title" id="title" rows="1" maxlength="80" data-tp="titlePh" data-ta="titlePh" placeholder="Назва списку" aria-label="Назва списку"></textarea><span class="ind" id="hInd" role="img"></span><button class="hb" id="pinL" data-ta="pinList" aria-label="Закріпити список"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg></button><button class="hb" id="moreL" data-ta="moreAria" aria-label="Дії зі списком" aria-haspopup="menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" stroke-width="3"><path d="M12 5h.01M12 12h.01M12 19h.01"/></svg></button>
     <div class="menu" id="menuL" role="menu" hidden>
-      <button role="menuitemcheckbox" id="pinL" aria-checked="false"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg><span id="pinTxt" data-t="pinList">Закріпити</span></button>
-      <button role="menuitem" id="coopL"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg><span id="coopTxt" data-t="coInvite">Запросити в co-op</span><span class="badge" id="coopN"></span></button>
       <button role="menuitemcheckbox" id="infL" aria-checked="false"><span class="inf" aria-hidden="true">∞</span><span data-t="infList">Безмежний список</span><span class="sw" aria-hidden="true"><i></i></span></button>
       <small class="mhelp" data-t="infHelp">Для списків без кінця, як шопінг. Без смужки прогресу — лише скільки лишилось.</small>
       <button role="menuitem" id="archL"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9h16v11H4zM3 4h18v5H3z"/><path d="M10 13h4"/></svg><span id="archTxt" data-t="archive">Архівувати</span></button>
-      <button role="menuitem" id="leaveL" class="danger" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span id="leaveTxt" data-t="coLeave">Вийти зі списку</span></button>
-      <small class="mhelp2" id="leaveHelp" hidden data-t="coLeaveHint"></small>
       <button role="menuitem" id="delL"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span data-t="delList">Видалити список</span></button>
     </div></div>
   <div class="archn" id="archN" hidden><span data-t="inArchive">Список в архіві</span><button id="unarchL" data-t="restore">Повернути</button></div>
@@ -631,14 +538,6 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
     <div class="clabel"><span id="bakSel"></span><button id="bakGo" disabled></button></div>
   </div>
 </div>
-<div class="sheet" id="coopSheet" role="dialog" aria-modal="true" aria-labelledby="coT">
-  <div class="cpanel br bakp copan">
-    <div class="cband"><span class="cbi"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg></span><span id="coT"></span><button class="bx" id="coX" data-ta="close" aria-label="Закрити"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="cobody" id="coBody"></div>
-  </div>
-</div>
-<div class="joinov" id="joinOv" role="dialog" aria-modal="true" aria-label="Co-op"><div class="jin" id="joinBody"></div></div>
-<div class="sr" aria-live="polite" id="coLive"></div>
 <div class="cmback" id="cmBack" hidden></div>
 <div class="menu cmenu" id="cMenu" role="menu" hidden>
   <div class="cmt" id="cmT"></div>
@@ -722,7 +621,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
   <div class="bskip" data-t="tapCont">торкнись, щоб продовжити</div></div>
 <div class="lvup br" id="lvup"><div class="in"><b id="lvupT"></b><span id="lvupS"></span></div></div>
 
-<script>
+<script>window.APPV='v56';
 {
 const XP={1:10,2:25,3:50};
 /* ---- мови ---- */
@@ -730,7 +629,7 @@ let LANG=(()=>{try{const v=localStorage.getItem('quests-lang');if(v==='uk'||v===
 const pl=(n,f)=>LANG==='en'?(n===1?f[0]:f[1]):(n%10===1&&n%100!==11?f[0]:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?f[1]:f[2]);
 const QFS={uk:['квест','квести','квестів'],en:['quest','quests']};
 const DICT={
- uk:{docTitle:'BETA · Quests Wanted',hudAria:'Відкрити профіль',todayDone:'виконано сьогодні',coNew:'Є нові зміни від інших',pinnedS:'Закріплено нагорі',unpinnedS:'Відкріплено',coInvite:'Запросити в co-op',coPlayers:'Co-op гравці',coNoSync:'Co-op працює через хмару, а її тут не налаштовано.',coNeedSign:'Co-op списки живуть у хмарі, тож спершу увійди через Google.',coSignBtn:'Увійти через Google',coLive:'Усі бачать зміни одразу. XP отримує той, хто виконав квест першим.',coInvP:t=>`Запроси когось у «${t}», щоб додавати й виконувати квести разом. Решта твоїх списків лишається приватною.`,coRelinkQ:'Зробити нове посилання? Поточне перестане працювати, тож тим, хто ще не приєднався, знадобиться нове.',coRelinkGo:'Нове посилання',cancel:'Скасувати',coRelinkA:'Зробити нове посилання',coActiveN:n=>'Посилання діє · приєдналось: '+n,coActive0:'Посилання діє · ще ніхто не приєднався',coSend:'Надіслати',coCopy:'Копіювати',coOffline:'Немає інтернету — для co-op потрібна мережа.',coFull:n=>`Co-op заповнено (${n}/${n}). Прибери когось, щоб запросити ще.`,coBelongs:(t,o)=>`Власник «${t}» — ${o}. Усі бачать зміни одразу, а XP отримує той, хто виконав квест першим.`,coPeople:'Гравці',coNameA:'Твоє ім’я в co-op',coYou:'(ти)',coOwner:'власник',coPlayer:'гравець',coHere:'зараз тут',coDone:'виконано',coRemoveA:n=>'Прибрати: '+n,coRemove:'Прибрати',coRemoved:'Прибрані',coBlocked:'не приєднається за посиланням',coAllow:'Дозволити',coFine:n=>`Хто має посилання й увійде через Google, може приєднатися — до ${n} гравців. Прибрані за цим посиланням не повернуться.`,coEnd:'Завершити co-op',coEndSure:'Точно? Інші втратять список',coLeave:'Вийти зі списку',coLeaveSure:'Натисни ще раз, щоб вийти',coLeaveHint:'Список зникне з твоїх. Повернутися можна лише за новим запрошенням.',coShareTxt:t=>`Го разом у «${t}» у Quests Wanted`,coCopied:'Посилання скопійовано',coRelinked:'Нове посилання готове',coRemovedN:n=>n+' — прибрано',coAllowed:'Знову може приєднатися',coEnded:'Co-op завершено — список знову лише твій',coErr:'Не вдалося. Спробуй ще раз.',coLeft:t=>`Ти більше не в «${t}»`,coNameSaved:'Ім’я збережено',coIn:'Ти в грі!',joinOld:'Це посилання<br>більше не діє',joinFull:()=>'Co-op уже заповнено',joinBlocked:'Приєднатися<br>не вийде',joinFullS:'CO-OP FULL',joinNoS:'NO ACCESS',joinDeadS:'LINK EXPIRED',joinOldP:'Власник зробив нове посилання. Попроси надіслати його ще раз.',joinBlockedP:'Власник прибрав тебе з цього списку. Якщо це помилка — напиши йому.',joinFullP:'У списку вже 10 гравців.',joinDeniedP:'Можливо, список уже заповнено або власник тебе прибрав. Напиши йому.',joinStamp:'CO-OP INVITE',joinH:o=>`${o} кличе тебе<br>у co-op`,joinH0:'Тебе запросили<br>у co-op список',joinN:n=>'Гравців: '+n,joinJust:o=>'Поки лише '+o,joinP:'Додавайте й виконуйте квести разом. XP отримує той, хто виконав першим.',joinSign:'Увійти через Google і приєднатися',notNow:'Не зараз',joinSignNote:'Co-op списки живуть у хмарі, тож потрібен акаунт. Твої списки на цьому пристрої лишаться як є.',joinBtn:'Приєднатися',joinBusy:'Приєднуємось…',joinLoad:'Завантаження…',joinSlow:'Ще трохи…',retry:'Ще раз',goneRm:(o,t)=>`Тебе прибрано з «${t}»`,goneEnd:(o,t)=>`Co-op у «${t}» завершено`,keepCopy:'Зберегти копію',invCard:'Тебе запросили в co-op список',view:'Глянути',copySfx:'(копія)',copyKept:'Копію збережено в твоїх списках',coNoPhoto:'Фото в co-op списках — згодом',bakLink:(n,t)=>n+' '+pl(n,['бекап','бекапи','бекапів'])+' · останній '+t,bakPick:'Обери бекап',bakSel:t=>'Обрано: '+t,smpT:'Це приклади',smpP:'Ми додали кілька списків, щоб показати, як усе працює. Повиконуй квести, позмінюй що хочеш — або почни з чистого аркуша.',smpClear:'Почати з нуля',smpKeep:'Гляну',smpGone:'Приклади прибрано',sampleTag:'ПРИКЛАД',close:'Закрити',bakT:'Резервні копії',bakP:'Апка сама робить бекапи твоїх списків на цьому пристрої. Якщо щось зникло — віднови потрібний бекап.',bakNone:'Бекапів ще немає — перший з’явиться за кілька хвилин.',bakRestore:'Відновити',bakSure:'Точно?',bakDone:'Списки відновлено',bakInfo:(l,q)=>l+' '+pl(l,['список','списки','списків'])+' · '+q+' '+pl(q,['квест','квести','квестів']),infList:'Безмежний список',infHelp:'Для списків без кінця, як шопінг. Без смужки прогресу — лише скільки лишилось.',infAsk:t=>'Схоже, <b>«'+t+'»</b> не має кінця. Зробити його безмежним?',yes:'Так',no:'Ні',openA:n=>n+' '+pl(n,['відкритий квест','відкриті квести','відкритих квестів']),allClear:'Усе виконано',attPhoto:'Фото',attN:n=>'Фото · '+n,attOpen:'Переглянути вкладення',attAdd:'Додати фото',attAdded:'Картинку додано',attAddedN:n=>'+'+n+' картинки до квесту',attDel:'Картинку видалено',attLeft:n=>'Картинку видалено · лишилось '+n,attFail:'Не вдалося зберегти картинку',vClose:'Закрити',vDel:'Видалити',vPrev:'Попередня',vNext:'Наступна',vHint:'Свайп угору чи вниз — закрити',vHintN:', вбік — наступна',vQR:'Біле тло, щоб сканер зчитав код з першого разу',vLoad:'Завантажую з хмари…',vOff:'Картинка ще в хмарі — підключись до інтернету, щоб її відкрити',nitroTip0:'виконай квест — і запустиш серію днів',nitroTipLit:n=>'серія '+T('days',n)+' · сьогодні вже заряджено',nitroTipWait:n=>'серія '+T('days',n)+' · виконай квест сьогодні, щоб не згоріла',nitroWait:'виконай квест сьогодні, щоб продовжити',nitro:'НІТРО!',nitroRun:n=>'серія '+T('days',n)+' поспіль',nitroMile:'НІТРО · СЕРІЯ',nitroMileB:n=>(T('days',n)+' поспіль').toUpperCase(),hintProf:'Тут твій <b>профіль</b>: прогрес, вхід через Google і мова',hintClose:'Закрити підказку',streakNow:'серія, днів поспіль',today:'Сьогодні',streak:'Серія',myLists:'Мої списки',
+ uk:{docTitle:'Quests Wanted',hudAria:'Відкрити профіль',todayDone:'виконано сьогодні',bakLink:(n,t)=>n+' '+pl(n,['бекап','бекапи','бекапів'])+' · останній '+t,bakPick:'Обери бекап',bakSel:t=>'Обрано: '+t,smpT:'Це приклади',smpP:'Ми додали кілька списків, щоб показати, як усе працює. Повиконуй квести, позмінюй що хочеш — або почни з чистого аркуша.',smpClear:'Почати з нуля',smpKeep:'Гляну',smpGone:'Приклади прибрано',sampleTag:'ПРИКЛАД',close:'Закрити',bakT:'Резервні копії',bakP:'Апка сама робить бекапи твоїх списків на цьому пристрої. Якщо щось зникло — віднови потрібний бекап.',bakNone:'Бекапів ще немає — перший з’явиться за кілька хвилин.',bakRestore:'Відновити',bakSure:'Точно?',bakDone:'Списки відновлено',bakInfo:(l,q)=>l+' '+pl(l,['список','списки','списків'])+' · '+q+' '+pl(q,['квест','квести','квестів']),infList:'Безмежний список',infHelp:'Для списків без кінця, як шопінг. Без смужки прогресу — лише скільки лишилось.',infAsk:t=>'Схоже, <b>«'+t+'»</b> не має кінця. Зробити його безмежним?',yes:'Так',no:'Ні',openA:n=>n+' '+pl(n,['відкритий квест','відкриті квести','відкритих квестів']),allClear:'Усе виконано',attPhoto:'Фото',attN:n=>'Фото · '+n,attOpen:'Переглянути вкладення',attAdd:'Додати фото',attAdded:'Картинку додано',attAddedN:n=>'+'+n+' картинки до квесту',attDel:'Картинку видалено',attLeft:n=>'Картинку видалено · лишилось '+n,attFail:'Не вдалося зберегти картинку',vClose:'Закрити',vDel:'Видалити',vPrev:'Попередня',vNext:'Наступна',vHint:'Свайп угору чи вниз — закрити',vHintN:', вбік — наступна',vQR:'Біле тло, щоб сканер зчитав код з першого разу',vLoad:'Завантажую з хмари…',vOff:'Картинка ще в хмарі — підключись до інтернету, щоб її відкрити',nitroTip0:'виконай квест — і запустиш серію днів',nitroTipLit:n=>'серія '+T('days',n)+' · сьогодні вже заряджено',nitroTipWait:n=>'серія '+T('days',n)+' · виконай квест сьогодні, щоб не згоріла',nitroWait:'виконай квест сьогодні, щоб продовжити',nitro:'НІТРО!',nitroRun:n=>'серія '+T('days',n)+' поспіль',nitroMile:'НІТРО · СЕРІЯ',nitroMileB:n=>(T('days',n)+' поспіль').toUpperCase(),hintProf:'Тут твій <b>профіль</b>: прогрес, вхід через Google і мова',hintClose:'Закрити підказку',streakNow:'серія, днів поспіль',today:'Сьогодні',streak:'Серія',myLists:'Мої списки',
   instTxt:'Встанови Quests Wanted як застосунок — з іконкою і без браузера.',instBtn:'Встановити',
   homeNote:'Списки з позначкою [приклад] додано для старту — їх можна змінити чи видалити.',
   catAria:'Категорія списку',titlePh:'Назва списку',moreAria:'Дії зі списком',archive:'Архівувати',unarchive:'Повернути з архіву',delList:'Видалити список',
@@ -757,7 +656,7 @@ const DICT={
   ranks:['Звичайний','Складний','Бос'],titles:['Початківець','Вуличний гонщик','Нічний їздець','Гроза трафіку','Неуловимий','Майстер дрифту','Король траси','Легенда міста','Most Wanted'],
   mon:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'],
   cats:['Головний квест','Шопінг','Подорож','Хатні справи','Робота','Спорт','Навчання','Здоров’я','Кіно й серіали','Ідеї']},
- en:{docTitle:'BETA · Quests Wanted',hudAria:'Open profile',todayDone:'done today',coNew:'New changes from others',pinnedS:'Pinned to the top',unpinnedS:'Unpinned',coInvite:'Invite to co-op',coPlayers:'Co-op players',coNoSync:'Co-op works through the cloud, which isn’t set up here.',coNeedSign:'Co-op lists live in the cloud, so sign in with Google first.',coSignBtn:'Sign in with Google',coLive:'Everyone sees changes instantly. XP goes to whoever completes the quest first.',coInvP:t=>`Invite someone to “${t}” to add and complete quests together. Your other lists stay private.`,coRelinkQ:'Make a new link? The current one stops working, so anyone who hasn’t joined yet will need the new one.',coRelinkGo:'New link',cancel:'Cancel',coRelinkA:'Make a new link',coActiveN:n=>'Link active · '+n+' joined',coActive0:'Link active · nobody joined yet',coSend:'Send',coCopy:'Copy',coOffline:'No internet — co-op needs a connection.',coFull:n=>`Co-op is full (${n}/${n}). Remove someone to invite more.`,coBelongs:(t,o)=>`“${t}” belongs to ${o}. Everyone sees changes instantly, and XP goes to whoever completes the quest first.`,coPeople:'Players',coNameA:'Your name in co-op',coYou:'(you)',coOwner:'owner',coPlayer:'player',coHere:'here now',coDone:'done',coRemoveA:n=>'Remove '+n,coRemove:'Remove',coRemoved:'Removed',coBlocked:'can’t join with the link',coAllow:'Allow',coFine:n=>`Anyone with the link who signs in with Google can join, up to ${n} players. People you remove can’t rejoin with it.`,coEnd:'End co-op',coEndSure:'Sure? Everyone else loses the list',coLeave:'Leave list',coLeaveSure:'Tap again to leave',coLeaveHint:'It disappears from your lists. You’ll need a new invite to come back.',coShareTxt:t=>`Let’s do “${t}” together in Quests Wanted`,coCopied:'Link copied',coRelinked:'New link ready',coRemovedN:n=>n+' removed',coAllowed:'They can join again',coEnded:'Co-op ended — the list is yours alone again',coErr:'That didn’t work. Try again.',coLeft:t=>`You left “${t}”`,coNameSaved:'Name saved',coIn:'You’re in!',joinOld:'This invite link<br>no longer works',joinFull:()=>'This co-op is full',joinBlocked:'You can’t join<br>this list',joinFullS:'CO-OP FULL',joinNoS:'NO ACCESS',joinDeadS:'LINK EXPIRED',joinOldP:'The owner made a new link. Ask them to send it again.',joinBlockedP:'The owner removed you from this list. Ask them if you think it’s a mistake.',joinFullP:'The list already has 10 players.',joinDeniedP:'The list may be full, or the owner removed you. Ask them.',joinStamp:'CO-OP INVITE',joinH:o=>`${o} invites you<br>to co-op`,joinH0:'You’re invited<br>to a co-op list',joinN:n=>n+' players',joinJust:o=>'Just '+o+' for now',joinP:'Add and complete quests together. XP goes to whoever completes them first.',joinSign:'Sign in with Google to join',notNow:'Not now',joinSignNote:'Co-op lists live in the cloud, so you need an account. Your own lists on this device stay as they are.',joinBtn:'Join',joinBusy:'Joining…',joinLoad:'Loading…',joinSlow:'Almost there…',retry:'Try again',goneRm:(o,t)=>`You were removed from “${t}”`,goneEnd:(o,t)=>`Co-op in “${t}” has ended`,keepCopy:'Keep a copy',invCard:'You’re invited to a co-op list',view:'View',copySfx:'(copy)',copyKept:'Copy saved to your lists',coNoPhoto:'Photos in co-op lists are coming later',bakLink:(n,t)=>n+(n===1?' snapshot':' snapshots')+' · latest '+t,bakPick:'Pick a snapshot',bakSel:t=>'Selected: '+t,smpT:'These are examples',smpP:'We added a few lists to show how everything works. Complete some quests, change anything — or start from a clean slate.',smpClear:'Start fresh',smpKeep:'Look around',smpGone:'Examples removed',sampleTag:'EXAMPLE',close:'Close',bakT:'Backups',bakP:'The app keeps snapshots of your lists on this device. If something disappeared, restore a snapshot.',bakNone:'No snapshots yet — the first one appears in a few minutes.',bakRestore:'Restore',bakSure:'Sure?',bakDone:'Lists restored',bakInfo:(l,q)=>l+(l===1?' list':' lists')+' · '+q+(q===1?' quest':' quests'),infList:'Endless list',infHelp:'For lists that never end, like shopping. No progress bar — just what’s left.',infAsk:t=>'Looks like <b>“'+t+'”</b> never ends. Make it endless?',yes:'Yes',no:'No',openA:n=>n+(n===1?' open quest':' open quests'),allClear:'All done',attPhoto:'Photo',attN:n=>'Photos · '+n,attOpen:'View attachment',attAdd:'Add photo',attAdded:'Image added',attAddedN:n=>'+'+n+' images added',attDel:'Image deleted',attLeft:n=>'Image deleted · '+n+' left',attFail:'Couldn’t save the image',vClose:'Close',vDel:'Delete',vPrev:'Previous',vNext:'Next',vHint:'Swipe up or down to close',vHintN:', sideways for next',vQR:'White background so scanners read it first time',vLoad:'Loading from the cloud…',vOff:'This image is still in the cloud — go online to open it',nitroTip0:'finish a quest to start a streak',nitroTipLit:n=>T('days',n)+' streak · charged today',nitroTipWait:n=>T('days',n)+' streak · finish a quest today to keep it',nitroWait:'finish a quest today to keep it going',nitro:'NITRO!',nitroRun:n=>T('days',n)+' in a row',nitroMile:'NITRO · STREAK',nitroMileB:n=>(T('days',n)+' in a row').toUpperCase(),hintProf:'Your <b>profile</b> is here: progress, Google sign-in and language',hintClose:'Close hint',streakNow:'streak, days in a row',today:'Today',streak:'Streak',myLists:'My lists',
+ en:{docTitle:'Quests Wanted',hudAria:'Open profile',todayDone:'done today',bakLink:(n,t)=>n+(n===1?' snapshot':' snapshots')+' · latest '+t,bakPick:'Pick a snapshot',bakSel:t=>'Selected: '+t,smpT:'These are examples',smpP:'We added a few lists to show how everything works. Complete some quests, change anything — or start from a clean slate.',smpClear:'Start fresh',smpKeep:'Look around',smpGone:'Examples removed',sampleTag:'EXAMPLE',close:'Close',bakT:'Backups',bakP:'The app keeps snapshots of your lists on this device. If something disappeared, restore a snapshot.',bakNone:'No snapshots yet — the first one appears in a few minutes.',bakRestore:'Restore',bakSure:'Sure?',bakDone:'Lists restored',bakInfo:(l,q)=>l+(l===1?' list':' lists')+' · '+q+(q===1?' quest':' quests'),infList:'Endless list',infHelp:'For lists that never end, like shopping. No progress bar — just what’s left.',infAsk:t=>'Looks like <b>“'+t+'”</b> never ends. Make it endless?',yes:'Yes',no:'No',openA:n=>n+(n===1?' open quest':' open quests'),allClear:'All done',attPhoto:'Photo',attN:n=>'Photos · '+n,attOpen:'View attachment',attAdd:'Add photo',attAdded:'Image added',attAddedN:n=>'+'+n+' images added',attDel:'Image deleted',attLeft:n=>'Image deleted · '+n+' left',attFail:'Couldn’t save the image',vClose:'Close',vDel:'Delete',vPrev:'Previous',vNext:'Next',vHint:'Swipe up or down to close',vHintN:', sideways for next',vQR:'White background so scanners read it first time',vLoad:'Loading from the cloud…',vOff:'This image is still in the cloud — go online to open it',nitroTip0:'finish a quest to start a streak',nitroTipLit:n=>T('days',n)+' streak · charged today',nitroTipWait:n=>T('days',n)+' streak · finish a quest today to keep it',nitroWait:'finish a quest today to keep it going',nitro:'NITRO!',nitroRun:n=>T('days',n)+' in a row',nitroMile:'NITRO · STREAK',nitroMileB:n=>(T('days',n)+' in a row').toUpperCase(),hintProf:'Your <b>profile</b> is here: progress, Google sign-in and language',hintClose:'Close hint',streakNow:'streak, days in a row',today:'Today',streak:'Streak',myLists:'My lists',
   instTxt:'Install Quests Wanted as an app — with its own icon and no browser bar.',instBtn:'Install',
   homeNote:'Lists marked [sample] are here to get you started — edit or delete them.',
   catAria:'List category',titlePh:'List name',moreAria:'List actions',archive:'Archive',unarchive:'Restore from archive',delList:'Delete list',
@@ -858,7 +757,6 @@ function hud(){
   $('streak').textContent=st;$('nos').classList.toggle('off',!lit);$('nos').title=T('streak')+': '+plural(st)+(st&&!lit?' · '+T('nitroWait'):'');
 }
 function ctx(){
-  if($('ctx').dataset.co)return;
   if(view==='home'){$('ctx').textContent=T('listsN',S.lists.filter(l=>!l.archived).length);return}
   if(view==='profile'){$('ctx').textContent=T('levelXp',lv(S.xp).l,S.xp);return}
   const it=items().find(i=>i.id===active);$('ctx').textContent=it?(it.done?T('done'):RN[it.r]+' · +'+XP[it.r]+' XP'):T('pickQuest');
@@ -876,16 +774,16 @@ function askInf(l){if(l.inf||l.infAsk||l.archived||homeView==='grid')return fals
   return n>0&&((l.clr&&n>=2)||(d>=2*n&&l.items.length>=15))}
 function card(l,i){
   const a=l.items.filter(x=>!x.done),d=l.items.length-a.length,on=l.items.length?Math.round(d/l.items.length*10):0;
-  const t=esc(l.title||T('untitled')),meta=`${cat(l.cat).n}${l.sample?`<span class="stag">${T('sampleTag')}</span>`:''}${l.coop?avsH(l):''}`,nw=l.coop&&UNREAD[l.coop]?`<span class="new" style="--c:${coP(CO[l.coop],UNREAD[l.coop]).c}" role="img" aria-label="${T('coNew')}"></span>`:'',seg=l.inf||!l.items.length?'':`<span class="lseg">${'<i class="on"></i>'.repeat(on)+'<i></i>'.repeat(10-on)}</span>`;
+  const t=esc(l.title||T('untitled')),meta=`${cat(l.cat).n}${l.sample?`<span class="stag">${T('sampleTag')}</span>`:''}`,seg=l.inf||!l.items.length?'':`<span class="lseg">${'<i class="on"></i>'.repeat(on)+'<i></i>'.repeat(10-on)}</span>`;
   const btn=l.archived?`<button class="pinb unarch" aria-label="${T('unarchive')}">${UNARCH}</button>`:`<button class="pinb" aria-pressed="${!!l.pinned}" aria-label="${l.pinned?T('unpin'):T('pinTop')}">${PIN}</button>`;
   const cls=`lc${l.pinned?' pinned':''}${l.archived?' arch':''}${homeView==='grid'?' pv':''}`;
   if(homeView==='grid'){
     const items=a.slice(0,5).map(x=>`<span class="pvi"><i></i><b>${esc(plainShort(x.t)||'…')}</b>${x.r>1?`<span class="mark chev r${x.r}">${CHEV}</span>`:''}</span>`).join('');
-    return `<li class="${cls}" data-id="${l.id}" style="--i:${i}"><button class="lopen" aria-label="${T('open',t)}"><span class="pvh"><span class="ico sm">${ICO(cat(l.cat).s)}${nw}</span><span class="ltop"><span class="lt">${t}</span>${indHTML(l)}</span></span>`+
+    return `<li class="${cls}" data-id="${l.id}" style="--i:${i}"><button class="lopen" aria-label="${T('open',t)}"><span class="pvh"><span class="ico sm">${ICO(cat(l.cat).s)}</span><span class="ltop"><span class="lt">${t}</span>${indHTML(l)}</span></span>`+
       (a.length?`<span class="pvl">${items}</span>${a.length>5?`<span class="pvm">${T('more',a.length-5)}</span>`:''}`:`<span class="pve">${l.items.length?T('allDone'):T('empty')}</span>`)+
       `<span class="lm">${meta}</span>${seg}</button>${btn}</li>`;
   }
-  return `<li class="${cls}" data-id="${l.id}" style="--i:${i}"><button class="lopen" aria-label="${T('open',t)}"><span class="ico">${ICO(cat(l.cat).s)}${nw}</span><span class="lx"><span class="ltop"><span class="ltt"><span class="lt">${t}</span><span class="lm">${meta}</span></span>${indHTML(l)}</span>${seg}</span></button>${btn}</li>${askInf(l)?`<li class="sug span" role="status" data-id="${l.id}">${T('infAsk',t)}<div class="row"><button class="yes" data-inf="1">${T('yes')}</button><button data-inf="0">${T('no')}</button></div></li>`:''}`;
+  return `<li class="${cls}" data-id="${l.id}" style="--i:${i}"><button class="lopen" aria-label="${T('open',t)}"><span class="ico">${ICO(cat(l.cat).s)}</span><span class="lx"><span class="ltop"><span class="ltt"><span class="lt">${t}</span><span class="lm">${meta}</span></span>${indHTML(l)}</span>${seg}</span></button>${btn}</li>${askInf(l)?`<li class="sug span" role="status" data-id="${l.id}">${T('infAsk',t)}<div class="row"><button class="yes" data-inf="1">${T('yes')}</button><button data-inf="0">${T('no')}</button></div></li>`:''}`;
 }
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 /* прибрати всі приклади, яких ще не чіпали; можна скасувати */
@@ -912,7 +810,6 @@ function renderHome(){
     (pin.length?'<li class="sec span">'+T('pinned')+'</li>'+group(pin):'')+
     (rest.length?(pin.length?'<li class="sec span">'+T('allLists')+'</li>':'')+group(rest):''))+
     (arch.length?`<li class="span"><button class="dtog atog" aria-expanded="${!!S.archOpen}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 9l6 6 6-6"/></svg><span>${T('archN',arch.length)}</span></button></li>`+(S.archOpen?group(arch):''):'');
-  homeCards();
   const smp=S.lists.some(l=>l.sample&&!l.archived)&&!lsGet('quests-smp-ok');
   $('welc').hidden=!smp;
   if(smp)$('welc').innerHTML=`<div class="wt"><span class="stag">${T('sampleTag')}</span>${T('smpT')}</div><p>${T('smpP')}</p><div class="row"><button class="pri" id="smpClear">${T('smpClear')}</button><button id="smpKeep">${T('smpKeep')}</button></div>`;
@@ -1050,7 +947,6 @@ function route(h,dir){
   $('dockBtn').querySelector('kbd').textContent=nv==='home'?'+':'Esc';$('dockTxt').textContent=nv==='home'?T('newList'):T('back');
   if(l){$('title').value=l.title;headL();render();fit($('title'))}else if(nv==='home'&&kbd&&from!=null){renderHome();setTimeout(()=>document.querySelector(`.lc[data-id="${from}"] .lopen`)?.focus({preventScroll:true}),50)}else if(nv==='profile'){hud();ctx();renderProfile()}else renderHome();
   restoreScroll(dir);hudTitle();requestAnimationFrame(hudSync);setTimeout(hudSync,500);
-  if(typeof coHere==='function'){HOLD={};coHere()}
 }
 function openView(h,dir){try{history.pushState({qw:depth()+1},'','#'+h)}catch(e){location.hash=h}route(h,dir)}
 function openList(id,dir){openView('list-'+id,dir)}
@@ -1060,7 +956,7 @@ function goBack(){
   if(depth()>0){const was=viewKey();try{history.back()}catch(e){}setTimeout(()=>{if(viewKey()===was)homeNow()},300)}
   else homeNow();
 }
-const onNav=()=>{if(inviteFromHash())return;const h=location.hash.slice(1);if(h!==viewKey())route(h,'fromL')};
+const onNav=()=>{const h=location.hash.slice(1);if(h!==viewKey())route(h,'fromL')};
 addEventListener('popstate',onNav);addEventListener('hashchange',onNav);
 $('hud').onclick=e=>{if(e.target.closest('.phint .px')){e.stopPropagation();hideHint();return}hideHint();if(view!=='profile')openView('profile','fromR')};
 // миттєвий відгук на дотик: клас ставимо одразу на pointerdown, не чекаючи :active
@@ -1101,23 +997,14 @@ function newList(){
 }
 
 /* ---- шапка списку ---- */
-function headL(){const l=curL();infUI();$('catBtn').innerHTML=ICO(cat(l.cat).s);$('archN').hidden=!l.archived;$('pinL').hidden=!!l.archived;coMenu(l);headCo();$('archTxt').textContent=l.archived?T('unarchive'):T('archive');$('pinL').setAttribute('aria-checked',!!l.pinned);$('pinL').classList.toggle('on2',!!l.pinned);$('pinTxt').textContent=l.pinned?T('unpinList'):T('pinList');if(typeof hudTitle==='function')hudTitle()}
+function headL(){const l=curL();infUI();$('catBtn').innerHTML=ICO(cat(l.cat).s);$('archN').hidden=!l.archived;$('pinL').hidden=!!l.archived;$('archTxt').textContent=l.archived?T('unarchive'):T('archive');$('pinL').setAttribute('aria-pressed',!!l.pinned);$('pinL').setAttribute('aria-label',l.pinned?T('unpinList'):T('pinList'));if(typeof hudTitle==='function')hudTitle()}
 $('catBtn').onclick=()=>openPicker(curL().cat);
-$('pinL').onclick=()=>{const l=curL();l.pinned=!l.pinned;l.pinAt=Date.now();save(false);headL();buzz(10);closeMenu();if(l.pinned)sparks(...centre($('catBtn')),10,30,['#ffd27a','#ffb02e']);showSnack(l.pinned?T('pinnedS'):T('unpinnedS'))};
-/* меню: co-op пункти; учасник замість «Видалити» має «Вийти» (у два натискання) */
-let leaveArm=0;
-function coMenu(l){const m=coM(l),own=!m||m.owner===myId(),n=m?coPlayers(m).length:0;
-  $('coopTxt').textContent=m&&n>1?T('coPlayers'):T('coInvite');$('coopN').textContent=m&&n>1?n:'';
-  $('delL').hidden=!!l.coop;$('leaveL').hidden=!(l.coop&&!own);$('archL').hidden=false;
-  leaveArm=0;$('leaveL').classList.remove('sure');$('leaveTxt').textContent=T('coLeave');$('leaveHelp').hidden=true}
-$('coopL').onclick=openCo;
-$('leaveL').onclick=()=>{if(!leaveArm){leaveArm=Date.now();$('leaveL').classList.add('sure');$('leaveTxt').textContent=T('coLeaveSure');$('leaveHelp').hidden=false;return}
-  if(Date.now()-leaveArm<400)return;coLeave()};
+$('pinL').onclick=()=>{const l=curL();l.pinned=!l.pinned;l.pinAt=Date.now();save(false);headL();replay($('pinL'),'pop');buzz(10);if(l.pinned)sparks(...centre($('pinL')),10,30,['#ffd27a','#ffb02e'])};
 function infUI(){const l=curL();if(!l)return;const h=$('hInd'),x=document.createElement('div');x.innerHTML=indHTML(l);const n=x.firstChild;h.className=n.className;h.setAttribute('aria-label',n.getAttribute('aria-label'));h.innerHTML=n.innerHTML;
   $('infL').setAttribute('aria-checked',!!l.inf)}
 $('infL').onclick=()=>{lsSet('quests-hint-inf','1');const l=curL();l.inf=!l.inf;l.infAsk=true;save(false);buzz(8);render();replay($('infL'),'pop')};
 function closeMenu(){$('menuL').hidden=true;$('moreL').setAttribute('aria-expanded','false')}
-$('moreL').onclick=()=>{const m=$('menuL');if(m.hidden){const h=m.querySelector('.mhelp');if(h)h.hidden=!!lsGet('quests-hint-inf')}m.hidden=!m.hidden;$('moreL').setAttribute('aria-expanded',!m.hidden);if(!m.hidden){coMenu(curL());$('pinL').hidden?$('coopL').focus():$('pinL').focus()}};
+$('moreL').onclick=()=>{const m=$('menuL');if(m.hidden){const h=m.querySelector('.mhelp');if(h)h.hidden=!!lsGet('quests-hint-inf')}m.hidden=!m.hidden;$('moreL').setAttribute('aria-expanded',!m.hidden);if(!m.hidden)$('archL').focus()};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menuL,#moreL'))closeMenu()});
 function unarchive(){const l=curL();l.archived=false;save(false);headL();buzz(10);sparks(...centre($('catBtn')),14,40,['#ffb02e','#ffd27a']);replay($('catBtn'),'flipc')}
 $('unarchL').onclick=unarchive;
@@ -1146,7 +1033,7 @@ function bestStreak(){
 }
 function renderProfile(){
   /* версія — з назви кешу service worker'а, тож вона завжди збігається з VERSION у sw.js */
-  try{caches.keys().then(ks=>{const k=ks.find(x=>/^quests-v\d+$/.test(x));$('appVer').textContent=k?k.replace('quests-',''):''}).catch(()=>{})}catch(e){}
+  try{caches.keys().then(ks=>{const k=ks.find(x=>/^quests-v\d+$/.test(x));const cv=window.APPV,sv=window.QuestSync&&QuestSync.v;$('appVer').textContent=(cv||(k?k.replace('quests-',''):''))+(sv&&sv!==cv?' · sync '+sv:'')+(k&&cv&&k!=='quests-'+cv?' · sw '+k.replace('quests-',''):'')}).catch(()=>{})}catch(e){}
   renderBak();
   const d=new Date();d.setDate(d.getDate()-29);PD=[];
   for(let i=0;i<30;i++){PD.push({k:dkey(d),lab:T('dlab',d.getDate(),MON[d.getMonth()]),n:0,xp:0,r:[0,0,0,0]});d.setDate(d.getDate()+1)}
@@ -1271,13 +1158,12 @@ const ATT=(()=>{
   return A;
 })();
 async function attachFiles(item,files){
-  if(curL()&&curL().coop){showSnack(T('coNoPhoto'));return}
   const imgs=[...files].filter(f=>f.type&&f.type.startsWith('image/'));if(!imgs.length)return;
   try{for(const f of imgs)await ATT.add(item,f)}catch(e){showSnack(T('attFail'));return}
   ATT.refresh(item,'pop');buzz(10);showSnack(imgs.length>1?T('attAddedN',imgs.length):T('attAdded'));
 }
 let attFor=null;
-function pickImg(item){if(curL()&&curL().coop){showSnack(T('coNoPhoto'));return}attFor=item;$('attFile').click()}
+function pickImg(item){attFor=item;$('attFile').click()}
 $('attFile').onchange=e=>{const f=e.target.files;if(attFor!=null&&f&&f.length)attachFiles(attFor,f);e.target.value='';attFor=null};
 
 /* перегляд на весь екран */
@@ -1337,8 +1223,6 @@ document.addEventListener('keydown',e=>{if(!VW)return;const k=e.key;
 
 /* ---- список квестів ---- */
 const markHTML=i=>!i.done&&i.r>1?`<span class="mark chev r${i.r}" aria-label="${T('rank')}: ${RN[i.r]}">${CHEV}</span>`:'';
-const coRow=i=>{const L=curL();if(!L||!L.coop)return{c:'',s:'',b:''};const f=FRESH[i.id],el=f?Date.now()-f.t:1e9,m=CO[L.coop];
-  return{c:(HOLD[i.id]?' held':'')+(el<2600?' fresh':''),s:el<2600?` style="--c:${f.c};--d:-${el}ms"`:'',b:i.done&&i.dn&&i.dn!==myId()&&m?`<span class="by" title="${esc(coP(m,i.dn).n)}">${avH(coP(m,i.dn))}</span>`:''}};
 /* посилання в квестах: поки квест не редагуєш — коротко й клікабельно (rozetka.com.ua/…), у редагуванні — повністю */
 const URLRE=/\b(?:https?:\/\/|www\.)[^\s<>"'«»]+/gi;
 const hasUrl=t=>{URLRE.lastIndex=0;return URLRE.test(t||'')};
@@ -1352,10 +1236,10 @@ const plainShort=t=>urlParts(t).map(p=>p.u?shortUrl(p.u):p.t).join('');
 function syncLink(li){if(!li)return;const ta=li.querySelector('.tx');if(!ta)return;let v=li.querySelector('.txv');
   if(hasUrl(ta.value)){if(!v){v=document.createElement('div');v.className='txv';ta.after(v)}v.innerHTML=linkHTML(ta.value);li.classList.add('lk')}
   else{if(v)v.remove();li.classList.remove('lk')}}
-const row=i=>{const k=coRow(i),lk=hasUrl(i.t);return `<li class="it${active===i.id?' on':''}${i.done?' dn':''}${lk?' lk':''}${k.c}" data-id="${i.id}"${k.s}><div class="under"><button class="addimg" tabindex="-1" aria-label="${T('attAdd')}">${IMGADD}${T('attPhoto')}</button></div><div class="slide">
+const row=i=>{const lk=hasUrl(i.t);return `<li class="it${active===i.id?' on':''}${lk?' lk':''}" data-id="${i.id}"><div class="under"><button class="addimg" tabindex="-1" aria-label="${T('attAdd')}">${IMGADD}${T('attPhoto')}</button></div><div class="slide">
   <button class="cb" title="Ctrl/⌘ + Enter" aria-label="${i.done?T('markUndone'):T('complete')}"><span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></button>
   <div class="body"><textarea class="tx" rows="1" aria-label="${T('itemAria')}" placeholder="${T('newQuest')}">${esc(i.t)}</textarea>${lk?`<div class="txv">${linkHTML(i.t)}</div>`:''}${ATT.chip(i.id)}</div>
-  ${markHTML(i)}${k.b}
+  ${markHTML(i)}
   <div class="tools">${i.done?'':`<button class="tb rk chev r${i.r}" aria-label="${T('rank')}: ${RN[i.r]}, +${XP[i.r]} XP">${CHEV}</button>`}<button class="tb x" aria-label="${T('del')}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></li>`};
 // на якому візуальному рядку курсор (через невидиму копію поля з тим самим переносом)
 let mir=null;
@@ -1378,10 +1262,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAni
 const ro=new ResizeObserver(es=>es.forEach(e=>{const t=e.target,w=Math.round(e.contentRect.width);if(t._w!==w){t._w=w;fit(t)}}));
 function render(fresh){
   const L=curL();if(!L)return;
-  const a=L.items.filter(i=>!i.done||HOLD[i.id]),d=L.items.filter(i=>i.done&&!HOLD[i.id]);
-  const fe=document.activeElement,keep=fe&&fe.classList&&fe.classList.contains('tx')?fe.closest('.it'):null;
-  fillList($('act'),a.length?a.map(row).join(''):'<li class="empty">'+(L.items.length?T('trackClear'):T('emptyList'))+'</li>',keep);
-  fillList($('done'),L.open?d.map(row).join(''):'',keep);
+  const a=L.items.filter(i=>!i.done),d=L.items.filter(i=>i.done);
+  $('act').innerHTML=a.length?a.map(row).join(''):'<li class="empty">'+(L.items.length?T('trackClear'):T('emptyList'))+'</li>';
+  $('done').innerHTML=L.open?d.map(row).join(''):'';
   $('doneWrap').style.display=d.length?'':'none';
   $('dcount').innerHTML=esc(T('doneN',d.length))+(!L.inf&&L.items.length?`<span class="dof">/${L.items.length}</span>`:'');
   {const on=L.items.length?Math.round(d.length/L.items.length*10):0;$('dseg').hidden=!!L.inf;$('dseg').innerHTML='<i class="on"></i>'.repeat(on)+'<i></i>'.repeat(10-on)}
@@ -1389,13 +1272,6 @@ function render(fresh){
   if(fresh){const li=document.querySelector(`.it[data-id="${fresh}"]`);if(li)li.classList.add('in')}
   ro.disconnect();document.querySelectorAll('.tx').forEach(t=>{fit(t);t._w=Math.round(t.clientWidth);ro.observe(t)});hud();ctx();
 }
-// перебудувати список, не чіпаючи рядка з курсором (його вузол лишається на місці, сусіди — нові)
-function fillList(box,html,keep){
-  if(!keep||!box.contains(keep)){box.innerHTML=html;return}
-  const tp=document.createElement('template');tp.innerHTML=html;const ns=[...tp.content.children],k=ns.findIndex(n=>n.dataset&&n.dataset.id===keep.dataset.id);
-  if(k<0){box.innerHTML=html;return}
-  [...box.children].forEach(c=>{if(c!==keep)c.remove()});keep.before(...ns.slice(0,k));keep.after(...ns.slice(k+1));
-  const n=ns[k];keep.classList.toggle('dn',n.classList.contains('dn'));keep.classList.toggle('held',n.classList.contains('held'))}
 function focusItem(id,pos){const t=document.querySelector(`.it[data-id="${id}"] .tx`);if(!t)return;t.focus();const p=pos==null?t.value.length:pos;t.setSelectionRange(p,p)}
 let ptrAt=0;addEventListener('pointerdown',()=>ptrAt=Date.now(),true);addEventListener('keydown',()=>ptrAt=0,true);
 function setActive(id){
@@ -1424,8 +1300,7 @@ function collapse(li,done){const h=li.offsetHeight;li.animate([{height:h+'px',op
 function showSnack(t,fn){$('snackT').textContent=t;undoFn=fn;$('undo').hidden=!fn;$('snack').classList.add('show');clearTimeout(snT);snT=setTimeout(()=>{$('snack').classList.remove('show');undoFn=null},4000)}
 $('undo').onclick=()=>{const f=undoFn;undoFn=null;$('snack').classList.remove('show');f&&f()};
 
-let NOXP=false;
-function fxRank1(li,cb){li.classList.add('sweep');sparks(...centre(cb),10,34,['#ffb02e','#ffd27a']);floatTxt(cb,NOXP?'✓':'+10 XP');buzz(12);return 560}
+function fxRank1(li,cb){li.classList.add('sweep');sparks(...centre(cb),10,34,['#ffb02e','#ffd27a']);floatTxt(cb,'+10 XP');buzz(12);return 560}
 function fxRank2(li,cb){
   li.classList.add('nitro');sparks(...centre(cb),18,60,['#ffb02e','#ff8a1f','#fff3c4']);floatTxt(cb,'+25 XP',true);buzz([10,30,25]);
   const f=document.createElement('div');f.className='flashS';document.body.appendChild(f);setTimeout(()=>f.remove(),450);
@@ -1487,11 +1362,9 @@ function complete(it,li){
   if(li.dataset.busy)return;li.dataset.busy=1;
   const L=curL(),before=lv(S.xp).l,cb=li.querySelector('.cb'),r=it.r,newDay=!S.days.includes(today()),stBefore=streak();
   li.classList.add('chk');li.classList.remove('on');
-  const paid=!!it.paid;NOXP=paid;   // у co-op XP платиться раз за квест — тому, хто виконав першим
-  it.done=true;it.day=today();if(L.coop){it.dn=it.paid||myId();if(!it.paid)it.paid=myId()}
-  if(!paid){S.xp+=XP[r];if(!S.days.includes(it.day))S.days.push(it.day);S.log.push({id:it.id,lid:L.id,d:it.day,r,c:L.cat})}
+  it.done=true;it.day=today();S.xp+=XP[r];if(!S.days.includes(it.day))S.days.push(it.day);S.log.push({id:it.id,lid:L.id,d:it.day,r,c:L.cat});
   if(active===it.id)active=null;L.sample=false;if(!L.items.some(x=>!x.done))L.clr=true;save();
-  const wait=NOXP||r===1?fxRank1(li,cb):r===2?fxRank2(li,cb):fxRank3(li,cb,it);NOXP=false;
+  const wait=r===1?fxRank1(li,cb):r===2?fxRank2(li,cb):fxRank3(li,cb,it);
   hud();ctx();replay($('seg'),'glow');
   const after=lv(S.xp).l;
   if(after>before){setTimeout(()=>{replay($('lvbox'),'lvl');sparks(...centre($('lvbox')),24,70,['#ffb02e','#fff3c4']);buzz([20,60,40]);
@@ -1531,7 +1404,7 @@ function complete(it,li){
     const it=item(e.target);if(!it)return;const li=e.target.closest('.it');
     if(e.target.closest('.cb')){
       if(!it.done)complete(it,li);
-      else{const L=curL();it.done=false;delete HOLD[it.id];if(L&&(L.coop||it.paid)){delete it.dn}else{S.xp=Math.max(0,S.xp-XP[it.r]);for(let k=S.log.length-1;k>=0;k--)if(S.log[k].id===it.id){S.log.splice(k,1);break}}delete it.day;save();buzz(8);collapse(li,()=>render(it.id))}
+      else{it.done=false;S.xp=Math.max(0,S.xp-XP[it.r]);delete it.day;for(let k=S.log.length-1;k>=0;k--)if(S.log[k].id===it.id){S.log.splice(k,1);break}save();buzz(8);collapse(li,()=>render(it.id))}
     }else if(e.target.closest('.rk')){
       it.r=it.r%3+1;save();const b=e.target.closest('.rk');b.className='tb rk chev r'+it.r;b.setAttribute('aria-label',T('rank')+': '+RN[it.r]+', +'+XP[it.r]+' XP');
       li.querySelector('.mark')?.remove();li.querySelector('.tools').insertAdjacentHTML('beforebegin',markHTML(it));
@@ -1677,7 +1550,7 @@ $('add').onclick=()=>{const L=curL(),n={id:uid(),t:'',r:1,done:false};L.items.pu
 $('dtog').onclick=()=>{const L=curL();L.open=!L.open;save();render()};
 let kbd=false;
 addEventListener('pointerdown',()=>{kbd=false},true);
-const overlayOpen=()=>$('vw').classList.contains('open')||$('bakSheet').classList.contains('show')||$('coopSheet').classList.contains('show')||$('joinOv').classList.contains('show')||$('sheet').classList.contains('show')||$('choose').classList.contains('show')||$('boss').classList.contains('show')||!$('menuL').hidden||!$('cMenu').hidden;
+const overlayOpen=()=>$('vw').classList.contains('open')||$('bakSheet').classList.contains('show')||$('sheet').classList.contains('show')||$('choose').classList.contains('show')||$('boss').classList.contains('show')||!$('menuL').hidden||!$('cMenu').hidden;
 function arrowNav(e){
   const a=document.activeElement,down=e.key==='ArrowDown';
   if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))return;   // поля мають свою навігацію
@@ -1699,9 +1572,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'&&$('sheet').classList.contains('show')){e.preventDefault();step(-1)}
   else if(e.key==='ArrowRight'&&$('sheet').classList.contains('show')){e.preventDefault();step(1)}
   else if(e.key==='Escape'){
-    if($('joinOv').classList.contains('show'))joinClose(true);
-    else if($('coopSheet').classList.contains('show'))closeCo();
-    else if($('bakSheet').classList.contains('show'))closeBak();
+    if($('bakSheet').classList.contains('show'))closeBak();
     else if($('sheet').classList.contains('show'))closePicker();
     else if($('boss').classList.contains('show'))hideBoss();
     else if(!$('menuL').hidden)closeMenu();
@@ -1787,19 +1658,16 @@ $('bakSheet').addEventListener('click',e=>{
   const b=e.target.closest('.bk');if(b){bakI=+b.dataset.i;bakSure=false;bakList();buzz(6);$('bakList').querySelector(`[data-i="${bakI}"]`).focus({preventScroll:true});return}
   if(e.target.closest('#bakGo')){if(bakI<0)return;if(!bakSure){bakSure=true;bakList();return}
     const it=baks()[bakI];if(!it)return;let ns;try{ns=JSON.parse(it.s)}catch(e){return}
-    snapshot(true);ns.log=ns.log||[];ns.days=ns.days||[];{const co=S.lists.filter(l=>l.coop),ids=new Set(co.map(l=>l.id)),act=new Set(co.map(l=>l.coop));ns.lists=[...ns.lists.filter(l=>!(l.coop&&act.has(l.coop))&&!ids.has(l.id)).map(l=>{if(l.coop){l={...l};delete l.coop}return l}),...co]}S=ns;save(false);closeBak();refresh(true);renderBak();buzz([10,40,10]);showSnack(T('bakDone'))}
+    snapshot(true);ns.log=ns.log||[];ns.days=ns.days||[];S=ns;save(false);closeBak();refresh(true);renderBak();buzz([10,40,10]);showSnack(T('bakDone'))}
 });
 /* це вікно могло проґавити зміни сусіднього вікна — перед синхронізацією беремо свіже зі сховища */
 function freshFromStore(){try{const v=localStorage.getItem('quests-v2');if(v&&lastStored&&v!==lastStored){if(otherV==null)otherBase=lastStored;otherV=v;takeOther()}}catch(e){}}
 window.QuestApp={
-  // особиста синхронізація не бачить co-op списків — їх веде QuestSync.coop
-  get:()=>({...S,lists:S.lists.filter(l=>!l.coop)}),store,
-  apply(ns){if(!ns||!Array.isArray(ns.lists))return;snapshot(false);ns.log=ns.log||[];ns.days=ns.days||[];
-    const co=S.lists.filter(l=>l.coop),ids=new Set(co.map(l=>l.id));ns.lists=[...ns.lists.filter(l=>!l.coop&&!ids.has(l.id)),...co];S=ns;store();refresh(true)},
+  get:()=>S,store,
+  apply(ns){if(!ns||!Array.isArray(ns.lists))return;snapshot(false);ns.log=ns.log||[];ns.days=ns.days||[];S=ns;store();refresh(true)},
   fresh:freshFromStore,
   busy(){const a=document.activeElement;return !!(a&&(a.classList&&a.classList.contains('tx')||a.id==='title'))||$('boss').classList.contains('show')||!$('cMenu').hidden||$('sheet').classList.contains('show')},
-  status(x){const was=SY.user&&SY.user.id;SY=x;renderSync();const now=SY.user&&SY.user.id;
-    if(now!==was&&typeof joinLoad==='function'){if(JOIN&&JOIN.st==='sign'&&now)joinLoad();if($('coopSheet').classList.contains('show'))coSheet()}},
+  status(x){SY=x;renderSync()},
   choose,
   att:ATT
 };
@@ -1829,252 +1697,13 @@ let bip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('instBar').hidden=false});
 addEventListener('appinstalled',()=>{bip=null;$('instBar').hidden=true});
 $('instBtn').onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;$('instBar').hidden=true};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{}));
+  // відкрита апка сама перевіряє оновлення, коли повертаєшся до неї (і раз на 30 хв)
+  const upd=()=>navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)upd()});setInterval(upd,30*60e3)}
 
 /* ---- позиція прокрутки: зберігається для кожного екрана й переживає перезапуск застосунку ---- */
 // (відкриття екрана «вперед» — з початку; «назад», перезапуск чи повернення з іншої апки — туди, де був)
-/* ---- co-op списки ----
-   Список, яким поділились, лежить у S.lists з полем coop (id спільного документа). У особисту синхронізацію
-   він не потрапляє — його синхронізує окремо sync.js (QuestSync.coop). Тут — уся видима частина. */
-const COLS=['#ffb02e','#ff6ad5','#a6ff4d','#a98bff','#ff6b6b','#4dffc3','#e8e6dc','#5cc8ff','#ffd23f','#ff9a5a'],CO_MAX=10;
-const lsJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},lsJset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let CO=lsJ('quests-co',{}),PRES={},UNREAD=lsJ('quests-unread',{}),HOLD={},FRESH={},holdT=null,coSure=null,coSureAt=0,coNew=null,coCW=null,joinCW=null,JOIN=null,coWait=null;
-const coSave=()=>lsJset('quests-co',CO);
-const myId=()=>(SY.user&&SY.user.id)||null;
-const QC=()=>window.QuestSync&&QuestSync.coop;
-const coL=lid=>S.lists.find(l=>l.coop===lid);
-const coM=l=>l&&l.coop&&CO[l.coop]||null;
-const SEG=window.Intl&&Intl.Segmenter?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
-const ini=n=>{const s=String(n||'').trim();if(!s)return '?';const g=SEG?SEG.segment(s)[Symbol.iterator]().next().value.segment:Array.from(s)[0];return g.toLocaleUpperCase()};
-// гравці в порядку вступу; колір — збережений, а поки його нема — за порядком
-function coPlayers(m){if(!m)return[];const used=new Set();return Object.entries(m.members||{}).sort((a,b)=>(a[0]===m.owner?-1:b[0]===m.owner?1:(a[1].at||0)-(b[1].at||0)||(a[0]<b[0]?-1:1))).map(([id,v],i)=>{let c=v.c>=0?v.c%10:i%10;if(used.has(c)){c=0;while(used.has(c)&&c<9)c++}used.add(c);return{id,n:v.n||'?',c:COLS[c],own:id===m.owner}})}
-const coP=(m,id)=>coPlayers(m).find(p=>p.id===id)||{id,n:(m&&m.blocked&&m.blocked[id]&&m.blocked[id].n)||'?',c:'#8a8670'};
-const isLive=(lid,id)=>{const t=PRES[lid]&&PRES[lid][id];return !!t&&Date.now()-t<90e3};
-const avH=(p,cls='')=>`<span class="av ${cls}" style="--c:${p.c}" aria-hidden="true">${esc(ini(p.n))}</span>`;
-// ти першим, далі ті, хто зараз у списку; більше трьох — 2 + «+N»
-function avsH(l){const m=coM(l);if(!m)return '';const me=myId(),ps=coPlayers(m);if(ps.length<2)return '';
-  const o=[...ps.filter(p=>p.id===me),...ps.filter(p=>p.id!==me).sort((a,b)=>isLive(l.coop,b.id)-isLive(l.coop,a.id))],sh=o.length>3?o.slice(0,2):o;
-  return `<span class="avs">${sh.map(p=>avH(p,p.id!==me&&isLive(l.coop,p.id)?'live':'')).join('')}${o.length>3?`<span class="av more">+${o.length-2}</span>`:''}</span>`}
-const coName=()=>S.nm||((SY.user&&SY.user.name)||'').trim().split(/\s+/)[0]||'';
-
-/* міст для sync.js */
-const coopBridge={
-  ids:()=>S.lists.filter(l=>l.coop).map(l=>l.coop),
-  name:coName,
-  fresh:lid=>{const l=coL(lid);return !!(l&&Date.now()-(l.coAt||0)<60e3)},
-  get(lid){const l=coL(lid);if(!l)return null;const o={};['id','title','cat','inf','clr','items'].forEach(k=>{if(l[k]!==undefined)o[k]=l[k]});return JSON.parse(JSON.stringify(o))},
-  meta(lid,m){if(!m){delete CO[lid];coSave();return}const old=CO[lid];m=JSON.parse(JSON.stringify(m));CO[lid]=m;coSave();
-    if(JSON.stringify(old)!==JSON.stringify(m)){coRefresh();if(coWait&&coWait===lid&&coL(lid))joinLanded(lid)}},
-  pres(lid,m){PRES[lid]=m;coRefresh()},
-  apply(lid,x,info){
-    let l=coL(lid)||(CO[lid]&&CO[lid].owner===myId()?S.lists.find(q=>q.id===x.id&&!q.coop):null);const me=myId(),prev=info&&info.prev,by=info&&info.by;
-    if(!l){l={id:x.id,open:true,created:Date.now(),coop:lid};S.lists.push(l)}
-    l.coop=lid;['title','cat','inf','clr'].forEach(k=>{if(x[k]===undefined)delete l[k];else l[k]=x[k]});l.items=x.items||[];
-    // що змінив інший гравець: нові квести — спалах його кольором, виконані — закреслені на місці
-    const other=by&&by!==me,p=other?coP(CO[lid],by):null;
-    if(other&&prev){const P0=new Map((prev.items||[]).map(i=>[i.id,i]));const add=[],dn=[];
-      for(const it of l.items){const o=P0.get(it.id);if(!o)add.push(it);else if(it.done&&!o.done)dn.push(it)}
-      const here=view==='list'&&cur===l.id;
-      add.concat(dn).forEach(it=>FRESH[it.id]={t:Date.now(),c:p.c});
-      if(here)dn.forEach(it=>HOLD[it.id]=1);
-      if(add.length||dn.length){l.upd=Date.now();
-        const t=dn.length?(dn.length>1?`✓ ${dn.length}`:`✓ ${dn[0].t}`):(add.length>1?`+ ${add.length}`:`+ ${add[0].t}`);
-        coToast(`${avH(p)}<b>${esc(p.n)}</b> ${esc(t)}`);
-        if(!here){UNREAD[lid]=by;lsJset('quests-unread',UNREAD)}}
-      if(here&&dn.length)holdArm()}
-    if(prev){const P1=new Map((prev.items||[]).map(i=>[i.id,i]));let back=0;
-      for(const it of l.items){const o=P1.get(it.id);if(o&&o.paid===me&&it.paid&&it.paid!==me){back+=XP[it.r]||0;for(let k=S.log.length-1;k>=0;k--)if(S.log[k].id===it.id){S.log.splice(k,1);break}}}
-      if(back){S.xp=Math.max(0,S.xp-back);hud()}}
-    store();coRefresh(true);
-    if(coWait===lid)joinLanded(lid);
-  },
-  gone(lid,kind,late){
-    // «прибрали» може бути й твоїм виходом з іншого пристрою — чекаємо, поки особиста синхронізація принесе S.coLeft
-    if(kind==='rm'&&!late){setTimeout(()=>coopBridge.gone(lid,kind,true),6000);return}
-    const l=coL(lid),mine=CO[lid]&&CO[lid].owner===myId();delete CO[lid];coSave();delete UNREAD[lid];lsJset('quests-unread',UNREAD);
-    if(!l)return;closeCo();closeMenu();
-    if((S.coLeft||[]).includes(lid)){S.lists=S.lists.filter(x=>x!==l);store();if(view==='list'&&cur===l.id)goBack();else coRefresh(true);return}
-    if(mine&&kind==='end'){S.lists=S.lists.filter(x=>x!==l);store();if(view==='list'&&cur===l.id)goBack();else coRefresh(true);return}
-    // ↑ власник завершив на іншому пристрої — список повернеться через особисту синхронізацію
-    const g=lsJ('quests-gone',[]);const m=lsJ('quests-co-last',{})[lid]||{};
-    g.push({lid,kind,t:l.title||'',on:m.on||'',cat:l.cat,items:l.items});lsJset('quests-gone',g);
-    S.lists=S.lists.filter(x=>x!==l);store();
-    if(view==='list'&&cur===l.id){goBack()}else coRefresh(true);
-  }
-};
-// ім'я власника — щоб показати його навіть після того, як тебе прибрали
-function coRemember(){const o=lsJ('quests-co-last',{});for(const lid in CO){const m=CO[lid],p=coPlayers(m).find(x=>x.own);if(p)o[lid]={on:p.n}}lsJset('quests-co-last',o)}
-
-let coRT=null;
-function coRefresh(now){clearTimeout(coRT);coRT=setTimeout(()=>{coRemember();
-  if($('coopSheet').classList.contains('show'))coSheet();
-  if(view==='home')renderHome();
-  else if(view==='list'){const l=curL();if(!l)return;if(document.activeElement!==$('title')&&$('title').value!==l.title){$('title').value=l.title;fit($('title'));hudTitle()}render();headL()}
-  if(view==='home')document.querySelectorAll('.lc,.pvcol>*').forEach(e=>e.classList.add('still'))},now?0:120)}
-
-/* тост у футері: хто що зробив */
-let coTT=null;
-function coToast(h){const c=$('ctx');c.innerHTML=h;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');c.dataset.co=1;
-  $('coLive').textContent=c.textContent;clearTimeout(coTT);coTT=setTimeout(()=>{delete c.dataset.co;c.classList.remove('pop');ctx()},2800)}
-
-/* чуже «виконано» лишається на місці, поки ти 3 с не торкаєшся списку — рядки не стрибають під пальцем */
-function holdArm(){clearTimeout(holdT);holdT=setTimeout(()=>{if(Object.keys(HOLD).length){HOLD={};if(view==='list')render()}},3000)}
-addEventListener('pointerdown',()=>{if(Object.keys(HOLD).length)holdArm()},true);
-
-/* ---- аркуш «Запросити в co-op» / «Гравці» ---- */
-const coIcon='<svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg>';
-const coLink=c=>location.origin+location.pathname.replace(/index\.html$/,'')+'#j-'+c;
-const coShort=c=>location.host+'/#j-'+c;
-const rcode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',u=new Uint8Array(6);crypto.getRandomValues(u);return Array.from(u,x=>a[x%32]).join('')};
-function openCo(){closeMenu();coSure=null;const l=curL();if(!l)return;if(!l.coop)coNew=coNew&&coNew.id===l.id?coNew:{id:l.id,code:rcode()};
-  coSheet();$('coopSheet').classList.add('show');buzz(8);
-  try{if('CloseWatcher' in window){coCW=new CloseWatcher();coCW.onclose=()=>{coCW=null;closeCo()}}}catch(e){}
-  setTimeout(()=>{const f=$('coBody').querySelector('button');f&&f.focus({preventScroll:true})},60)}
-function closeCo(){if(!$('coopSheet').classList.contains('show'))return;$('coopSheet').classList.remove('show');coSure=null;if(coCW){const c=coCW;coCW=null;try{c.destroy()}catch(e){}}}
-const score=(l,id)=>l.items.filter(i=>i.done&&i.dn===id).length;
-function coSheet(){
-  const l=curL();if(!l){closeCo();return}
-  const m=coM(l),me=myId(),own=!m||m.owner===me,ps=coPlayers(m),n=ps.length||1,full=n>=CO_MAX,signed=!!me,on=navigator.onLine;
-  $('coT').textContent=m&&n>1?T('coPlayers'):T('coInvite');
-  let h='';
-  if(!SY.enabled){h=`<p>${T('coNoSync')}</p>`}
-  else if(!signed){h=`<p>${T('coNeedSign')}</p><button class="gbtn" id="coSign">${T('coSignBtn')}</button>`}
-  else{
-    if(own){
-      const code=m?m.code:coNew&&coNew.code;
-      h+=`<p>${n>1?T('coLive'):T('coInvP',esc(l.title||T('untitled')))}</p>`;
-      h+=coSure==='relink'
-        ?`<div class="relc"><p>${T('coRelinkQ')}</p><div class="crow2"><button class="cbt danger" id="coRelinkGo">${T('coRelinkGo')}</button><button class="cbt ghost" id="coRelinkNo">${T('cancel')}</button></div></div>`
-        :`<div class="lnk"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>${esc(coShort(code))}</span>${m?`<button class="rl" id="coRelink" aria-label="${T('coRelinkA')}"><svg class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></button>`:''}</div>
-          ${m?`<p class="lst">${n>1?T('coActiveN',n-1):T('coActive0')}</p>`:''}`;
-      h+=`<div class="crow2"><button class="cbt pri" id="coSend" ${full||!on?'disabled':''}>${T('coSend')}</button><button class="cbt" id="coCopy" ${full||!on?'disabled':''}>${T('coCopy')}</button></div>`;
-      if(!on)h+=`<p class="fine warn">${T('coOffline')}</p>`;
-      if(full)h+=`<p class="fine warn">${T('coFull',CO_MAX)}</p>`;
-    }else h+=`<p>${T('coBelongs',esc(l.title||T('untitled')),esc(coP(m,m.owner).n))}</p>`;
-    if(m){
-      h+=`<div class="gl">${T('coPeople')}<s>${n}/${CO_MAX}</s></div><ul class="mem">`+ps.map(p=>{const mine=p.id===me,live=!mine&&isLive(l.coop,p.id);
-        const nm=mine&&coSure==='name'?`<input class="nmin" id="coName" maxlength="20" value="${esc(p.n)}" aria-label="${T('coNameA')}" enterkeyhint="done">`:`<b>${esc(p.n)}${mine?' '+T('coYou'):''}</b>`;
-        return `<li>${avH(p,'big'+(live?' live':''))}<span class="nm">${nm}<small>${p.own?T('coOwner'):T('coPlayer')}${live?' · '+T('coHere'):''}</small></span>${mine&&coSure!=='name'?`<button class="rm ed" id="coEdit" aria-label="${T('coNameA')}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></button>`:''}<span class="sc">✓ ${score(l,p.id)}<small>${T('coDone')}</small></span>${own&&!mine?`<button class="rm${coSure==='rm-'+p.id?' sure':''}" data-rm="${p.id}" aria-label="${T('coRemoveA',esc(p.n))}">${coSure==='rm-'+p.id?T('coRemove'):'<svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>'}</button>`:''}</li>`}).join('')+'</ul>';
-      const bl=Object.entries(m.blocked||{});
-      if(own&&bl.length)h+=`<div class="gl">${T('coRemoved')}</div><ul class="mem">`+bl.map(([id,v])=>`<li class="wait">${avH({n:v.n||'?',c:'#55553f'},'big')}<span class="nm"><b>${esc(v.n||'?')}</b><small>${T('coBlocked')}</small></span><button class="cbt ghost sm" data-allow="${id}">${T('coAllow')}</button></li>`).join('')+'</ul>';
-    }
-    if(own)h+=`<p class="fine">${T('coFine',CO_MAX)}</p>`;
-    {const st=QC()&&QC().stat&&QC().stat(l.coop);if(st)h+=`<p class="fine" style="opacity:.7">${st.err?'⚠ '+esc(st.err):'✓'} ${st.at?new Date(st.at).toLocaleTimeString(LANG==='en'?'en-GB':'uk-UA'):''}</p>`}
-    if(m&&own&&n>1||m&&own)h+=`<button class="cbt danger full${coSure==='end'?' sure':''}" id="coEnd">${coSure==='end'?T('coEndSure'):T('coEnd')}</button>`;
-    if(m&&!own)h+=`<button class="cbt danger full${coSure==='leave'?' sure':''}" id="coLeave">${coSure==='leave'?T('coLeaveSure'):T('coLeave')}</button>`;
-  }
-  const b=$('coBody'),sc=b.scrollTop,a=document.activeElement,ak=a&&b.contains(a)?(a.id||a.dataset.rm||a.dataset.allow):null,sel=a&&a.id==='coName'?[a.selectionStart,a.selectionEnd]:null;
-  b.innerHTML=h;b.scrollTop=sc;
-  if(ak){const f=$(ak)||b.querySelector(`[data-rm="${ak}"],[data-allow="${ak}"]`);if(f){f.focus({preventScroll:true});if(sel&&f.setSelectionRange)f.setSelectionRange(...sel)}}
-}
-// двокрокове підтвердження: друге натискання зараховується не раніше ніж за 0,4 с
-const coArm=k=>{coSure=k;coSureAt=Date.now();coSheet()},coOk=k=>coSure===k&&Date.now()-coSureAt>400;
-async function coEnsure(){ // перший раз ділимося — список стає спільним
-  const l=curL();if(l.coop)return l.coop;const c=coNew.code;
-  if(l.id<1e12){const nid=uid();l.id=nid;cur=nid;try{history.replaceState(history.state,'','#list-'+nid)}catch(e){}} // у прикладів короткі id — даємо унікальний
-  l.items.forEach(i=>{if(i.done&&!i.paid){i.paid=myId();i.dn=myId()}});
-  const lid=await QC().create(l,c);l.coop=lid;l.coAt=Date.now();l.sample=false;
-  CO[lid]={owner:myId(),members:{[myId()]:{n:coName()||'?',c:0,at:Date.now()}},blocked:{},code:c,me:myId()};coSave();coNew=null;store();save(false);return lid}
-$('coopSheet').addEventListener('click',async e=>{
-  const t=e.target,g=s=>t.closest(s);
-  if(t===$('coopSheet')||g('#coX')){closeCo();return}
-  const armed=coSure;if(armed&&armed!=='name'&&!g('#coRelink,#coRelinkGo,#coEnd,#coLeave,[data-rm]')){coSure=null;coSheet();if(g('#coRelinkNo'))return}
-  if(armed==='name'&&!g('#coName'))coNameSave();
-  const l=curL();if(!l)return;
-  try{
-    if(g('#coSign')){QuestSync.login();return}
-    if(g('#coSend')||g('#coCopy')){
-      const share=!!g('#coSend'),code=l.coop?CO[l.coop].code:coNew.code,url=coLink(code),txt=T('coShareTxt',l.title||T('untitled'));
-      const mk=coEnsure();// посилання вже відоме — ділимося одразу, поки ще діє дотик
-      if(share&&navigator.share){navigator.share({title:'Quests Wanted',text:txt,url}).catch(()=>{})}
-      else{try{await navigator.clipboard.writeText(url);showSnack(T('coCopied'))}catch(x){prompt(T('coCopy'),url)}}
-      await mk;coSheet();return}
-    if(g('#coRelink')){if(coSure!=='relink'){coArm('relink');return}}
-    if(g('#coRelinkGo')){if(!coOk('relink'))return;coSure=null;await QC().relink(l.coop);showSnack(T('coRelinked'));coSheet();return}
-    const rm=g('[data-rm]');if(rm){const id=rm.dataset.rm;if(coSure!=='rm-'+id){coArm('rm-'+id);return}if(!coOk('rm-'+id))return;coSure=null;
-      const p=coP(CO[l.coop],id);await QC().remove(l.coop,id);showSnack(T('coRemovedN',p.n));buzz([10,30,10]);return}
-    const al=g('[data-allow]');if(al){await QC().allow(l.coop,al.dataset.allow);showSnack(T('coAllowed'));return}
-    if(g('#coEnd')){if(coSure!=='end'){coArm('end');return}if(!coOk('end'))return;coSure=null;
-      const lid=l.coop;await QC().end(lid);delete l.coop;delete CO[lid];coSave();save(false);closeCo();headL();render();showSnack(T('coEnded'));buzz([10,40,10]);return}
-    if(g('#coLeave')){if(coSure!=='leave'){coArm('leave');return}if(!coOk('leave'))return;coLeave();return}
-    if(g('#coEdit')){coArm('name');setTimeout(()=>{const i=$('coName');if(i){i.focus();i.select()}},30);return}
-  }catch(x){showSnack(T(navigator.onLine?'coErr':'coOffline'));coSheet()}
-});
-async function coLeave(){const l=curL();if(!l||!l.coop)return;const lid=l.coop;closeCo();closeMenu();S.coLeft=[...(S.coLeft||[]).filter(x=>x!==lid),lid].slice(-20);
-  try{await QC().leave(lid)}catch(x){showSnack(T(navigator.onLine?'coErr':'coOffline'));return}
-  delete CO[lid];coSave();S.lists=S.lists.filter(x=>x!==l);save(false);goBack();showSnack(T('coLeft',l.title||T('untitled')));buzz([10,30,10])}
-function coNameSave(){const i=$('coName');coSure=null;if(!i){coSheet();return}const v=i.value.trim().replace(/\s+/g,' ').slice(0,20);
-  if(v&&v!==coName()){S.nm=v;save(false);for(const lid in CO){const m=CO[lid];if(m.members[myId()])m.members[myId()].n=v}coSave();QC()&&QC().rename(v);showSnack(T('coNameSaved'))}coSheet()}
-$('coopSheet').addEventListener('keydown',e=>{if(e.target.id!=='coName')return;if(e.key==='Enter'){e.preventDefault();coNameSave()}if(e.key==='Escape'){e.stopPropagation();coSure=null;coSheet()}});
-
-/* ---- вступ за посиланням #j-КОД ---- */
-const INVK='quests-inv';
-function joinOpen(code){JOIN={code,st:'load',v:null};lsJset(INVK,{code});$('joinOv').classList.add('show');joinRender();
-  try{if('CloseWatcher' in window){joinCW=new CloseWatcher();joinCW.onclose=()=>{joinCW=null;joinClose(true)}}}catch(e){}
-  joinLoad()}
-async function joinLoad(){if(!JOIN)return;const me=myId();
-  if(!SY.enabled){JOIN.st='nosync';joinRender();return}
-  if(!me){JOIN.st='sign';joinRender();return}
-  if(!navigator.onLine){JOIN.st='offline';joinRender();return}
-  try{const v=await QC().preview(JOIN.code);if(!JOIN)return;JOIN.v=v;
-    if(!v){JOIN.st='old'}else if(CO[v.lid]&&coL(v.lid)){joinClose();openList(coL(v.lid).id,'fromR');return}else if(v.n>=CO_MAX)JOIN.st='full';else JOIN.st=JOIN.auto?'busy':'ask';
-    joinRender();if(JOIN.st==='busy')joinGo()}catch(x){if(JOIN){JOIN.st='err';joinRender()}}}
-async function joinGo(){if(!JOIN)return;JOIN.st='busy';joinRender();
-  try{const lid=await QC().join(JOIN.code);coWait=lid;if(coL(lid))joinLanded(lid);else setTimeout(()=>{if(coWait===lid&&JOIN){JOIN.st='slow';joinRender()}},8000)}
-  catch(x){if(!JOIN)return;JOIN.st=x&&['old','full','blocked','denied'].includes(x.code)?x.code:navigator.onLine?'err':'offline';joinRender()}}
-function joinLanded(lid){if(coWait!==lid)return;const l=coL(lid);if(!l)return;coWait=null;try{localStorage.removeItem(INVK)}catch(e){}
-  const was=JOIN;joinClose();openList(l.id,'fromR');coToast(T('coIn'));buzz([10,40,10]);sparks(innerWidth/2,innerHeight/3,24,90,['#ff6ad5','#ffb02e','#fff3c4'])}
-function joinClose(later){$('joinOv').classList.remove('show');if(joinCW){const c=joinCW;joinCW=null;try{c.destroy()}catch(e){}}
-  if(later&&JOIN&&!['old','full','blocked','denied'].includes(JOIN.st)){/* «Не зараз» — картка лишається на головній */}else{try{localStorage.removeItem(INVK)}catch(e){}}
-  JOIN=null;if(view==='home')renderHome()}
-function joinRender(){if(!JOIN)return;const J=JOIN,v=J.v,st=J.st;let h='';
-  const dead={old:T('joinOld'),full:T('joinFull',CO_MAX),blocked:T('joinBlocked'),denied:T('joinBlocked')}[st];
-  if(dead){h=`<span class="stamp dead"><span>${st==='full'?T('joinFullS'):st==='blocked'||st==='denied'?T('joinNoS'):T('joinDeadS')}</span></span><h2>${dead}</h2><p>${st==='old'?T('joinOldP'):st==='blocked'?T('joinBlockedP'):st==='denied'?T('joinDeniedP'):T('joinFullP')}</p><div class="jbtns"><button class="cbt ghost" id="jOk">OK</button></div>`}
-  else{
-    h=`<span class="stamp"><span>${T('joinStamp')}</span></span><h2>${v?T('joinH',`<em>${esc(v.on||'?')}</em>`):T('joinH0')}</h2>`;
-    if(v)h+=`<div class="jcard"><span class="ico">${ICO(cat(v.cat).s)}</span><span class="jt"><b>${esc(v.t||T('untitled'))}</b><small>${v.n>1?T('joinN',v.n):T('joinJust',esc(v.on||'?'))}</small>${v.pv&&v.pv.length?`<small class="pv">${v.pv.map(esc).join(' · ')}${v.open>3?' …':''}</small>`:''}</span><span class="ind"><span>${v.open||0}</span></span></div>`;
-    h+=`<p>${T('joinP')}</p>`;
-    if(st==='sign')h+=`<div class="jbtns"><button class="cbt pri" id="jSign">${T('joinSign')}</button><button class="cbt ghost" id="jLater">${T('notNow')}</button></div><p class="gnote">${T('joinSignNote')}</p>`;
-    else if(st==='ask')h+=`<div class="jbtns"><button class="cbt pri" id="jGo">${T('joinBtn')}</button><button class="cbt ghost" id="jLater">${T('notNow')}</button></div>`;
-    else if(st==='load'||st==='busy')h+=`<div class="spin"><i></i>${T(st==='busy'?'joinBusy':'joinLoad')}</div>`;
-    else if(st==='slow')h+=`<div class="spin"><i></i>${T('joinSlow')}</div><div class="jbtns"><button class="cbt ghost" id="jLater">${T('close')}</button></div>`;
-    else h+=`<p class="fine warn">${T(st==='offline'?'coOffline':st==='nosync'?'coNoSync':'coErr')}</p><div class="jbtns">${st==='err'||st==='offline'?`<button class="cbt pri" id="jRetry">${T('retry')}</button>`:''}<button class="cbt ghost" id="jLater">${T('notNow')}</button></div>`;
-  }
-  $('joinBody').innerHTML=h;setTimeout(()=>{const f=$('joinBody').querySelector('button');f&&f.focus({preventScroll:true})},40)}
-$('joinOv').addEventListener('click',e=>{const g=s=>e.target.closest(s);
-  if(g('#jGo'))joinGo();else if(g('#jSign')){JOIN.auto=true;QuestSync.login()}else if(g('#jLater'))joinClose(true);else if(g('#jOk'))joinClose();else if(g('#jRetry'))joinLoad()});
-addEventListener('online',()=>{if(JOIN&&(JOIN.st==='offline'||JOIN.st==='err'))joinLoad()});
-function inviteFromHash(){const m=/^#j-([A-Za-z0-9]{6})$/.exec(location.hash);if(!m)return false;
-  try{history.replaceState({qw:0},'',homeURL())}catch(e){}if(view!=='home')route('','fromL');joinOpen(m[1].toUpperCase());return true}
-
-/* ---- картки на головній: відкладене запрошення; тебе прибрали / co-op завершено ---- */
-function homeCards(){
-  let h='';const inv=lsJ(INVK,null),gone=lsJ('quests-gone',[]);
-  gone.forEach((g,i)=>{h+=`<div class="invc gone"><span class="ib">${g.kind==='rm'?T('goneRm',esc(g.on||'?'),esc(g.t||T('untitled'))):T('goneEnd',esc(g.on||'?'),esc(g.t||T('untitled')))}</span><button class="cbt sm" data-keep="${i}">${T('keepCopy')}</button><button class="x" data-gx="${i}" aria-label="${T('close')}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`});
-  if(inv&&inv.code&&!JOIN)h+=`<div class="invc"><span class="ib">${T('invCard')}</span><button class="cbt sm pk" data-iv>${T('view')}</button><button class="x" data-ix aria-label="${T('close')}"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
-  $('homeCards').innerHTML=h;
-}
-$('homeCards').addEventListener('click',e=>{const g=s=>e.target.closest(s);
-  const k=g('[data-keep]');if(k){const a=lsJ('quests-gone',[]),x=a.splice(+k.dataset.keep,1)[0];lsJset('quests-gone',a);
-    if(x){const nl={id:uid(),title:(x.t||T('untitled'))+' '+T('copySfx'),cat:x.cat||'main',created:Date.now(),upd:Date.now(),open:true,items:(x.items||[]).map(i=>({id:uid(),t:i.t,r:i.r||1,done:!!i.done}))};S.lists.push(nl);save(false);showSnack(T('copyKept'))}renderHome();return}
-  const gx=g('[data-gx]');if(gx){const a=lsJ('quests-gone',[]);a.splice(+gx.dataset.gx,1);lsJset('quests-gone',a);renderHome();return}
-  if(g('[data-iv]')){const i=lsJ(INVK,null);if(i)joinOpen(i.code);return}
-  if(g('[data-ix]')){try{localStorage.removeItem(INVK)}catch(x){}renderHome()}});
-
-/* ---- шапка списку: аватарки під назвою ---- */
-function headCo(){const l=curL(),h=$('hAv');if(!l)return;const a=l.coop?avsH(l):'';h.hidden=!a;h.innerHTML=a;
-  if(a)h.setAttribute('aria-label',T('coPlayers')+': '+coPlayers(coM(l)).map(p=>p.n).join(', '))}
-$('hAv').onclick=openCo;
-// присутність: «я зараз у цьому списку»
-let hereNow=null;
-function coHere(){const l=view==='list'&&curL(),lid=l&&l.coop||null;if(lid===hereNow)return;hereNow=lid;QC()&&QC().here(lid);
-  if(lid&&UNREAD[lid]){delete UNREAD[lid];lsJset('quests-unread',UNREAD)}}
-setInterval(()=>{coHere();if(Object.keys(PRES).length&&!document.hidden){if(view==='list'&&curL()&&curL().coop)headCo()}},5000);
-
-QuestApp.coop=coopBridge;
-const inv0=/^#j-([A-Za-z0-9]{6})$/.exec(location.hash);if(inv0){try{history.replaceState(null,'',homeURL())}catch(e){}}
 {const h0=firstView();initHistory(h0);route(h0,'fromL')}
-if(inv0)setTimeout(()=>joinOpen(inv0[1].toUpperCase()),300);
 ATT.load().then(()=>{if(view==='list')render()});setTimeout(()=>ATT.sweep().catch(()=>{}),15000);
 setTimeout(showHint,900);
 }
