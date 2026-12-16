@@ -1379,8 +1379,9 @@ const ro=new ResizeObserver(es=>es.forEach(e=>{const t=e.target,w=Math.round(e.c
 function render(fresh){
   const L=curL();if(!L)return;
   const a=L.items.filter(i=>!i.done||HOLD[i.id]),d=L.items.filter(i=>i.done&&!HOLD[i.id]);
-  $('act').innerHTML=a.length?a.map(row).join(''):'<li class="empty">'+(L.items.length?T('trackClear'):T('emptyList'))+'</li>';
-  $('done').innerHTML=L.open?d.map(row).join(''):'';
+  const fe=document.activeElement,keep=fe&&fe.classList&&fe.classList.contains('tx')?fe.closest('.it'):null;
+  fillList($('act'),a.length?a.map(row).join(''):'<li class="empty">'+(L.items.length?T('trackClear'):T('emptyList'))+'</li>',keep);
+  fillList($('done'),L.open?d.map(row).join(''):'',keep);
   $('doneWrap').style.display=d.length?'':'none';
   $('dcount').innerHTML=esc(T('doneN',d.length))+(!L.inf&&L.items.length?`<span class="dof">/${L.items.length}</span>`:'');
   {const on=L.items.length?Math.round(d.length/L.items.length*10):0;$('dseg').hidden=!!L.inf;$('dseg').innerHTML='<i class="on"></i>'.repeat(on)+'<i></i>'.repeat(10-on)}
@@ -1388,6 +1389,13 @@ function render(fresh){
   if(fresh){const li=document.querySelector(`.it[data-id="${fresh}"]`);if(li)li.classList.add('in')}
   ro.disconnect();document.querySelectorAll('.tx').forEach(t=>{fit(t);t._w=Math.round(t.clientWidth);ro.observe(t)});hud();ctx();
 }
+// перебудувати список, не чіпаючи рядка з курсором (його вузол лишається на місці, сусіди — нові)
+function fillList(box,html,keep){
+  if(!keep||!box.contains(keep)){box.innerHTML=html;return}
+  const tp=document.createElement('template');tp.innerHTML=html;const ns=[...tp.content.children],k=ns.findIndex(n=>n.dataset&&n.dataset.id===keep.dataset.id);
+  if(k<0){box.innerHTML=html;return}
+  [...box.children].forEach(c=>{if(c!==keep)c.remove()});keep.before(...ns.slice(0,k));keep.after(...ns.slice(k+1));
+  const n=ns[k];keep.classList.toggle('dn',n.classList.contains('dn'));keep.classList.toggle('held',n.classList.contains('held'))}
 function focusItem(id,pos){const t=document.querySelector(`.it[data-id="${id}"] .tx`);if(!t)return;t.focus();const p=pos==null?t.value.length:pos;t.setSelectionRange(p,p)}
 let ptrAt=0;addEventListener('pointerdown',()=>ptrAt=Date.now(),true);addEventListener('keydown',()=>ptrAt=0,true);
 function setActive(id){
@@ -1901,7 +1909,7 @@ let coRT=null;
 function coRefresh(now){clearTimeout(coRT);coRT=setTimeout(()=>{coRemember();
   if($('coopSheet').classList.contains('show'))coSheet();
   if(view==='home')renderHome();
-  else if(view==='list'){const l=curL();if(!l)return;if(QuestApp.busy()){headCo();return}if(document.activeElement!==$('title')&&$('title').value!==l.title){$('title').value=l.title;fit($('title'));hudTitle()}render();headL()}
+  else if(view==='list'){const l=curL();if(!l)return;if(document.activeElement!==$('title')&&$('title').value!==l.title){$('title').value=l.title;fit($('title'));hudTitle()}render();headL()}
   if(view==='home')document.querySelectorAll('.lc,.pvcol>*').forEach(e=>e.classList.add('still'))},now?0:120)}
 
 /* тост у футері: хто що зробив */
@@ -1910,7 +1918,7 @@ function coToast(h){const c=$('ctx');c.innerHTML=h;c.classList.remove('pop');voi
   $('coLive').textContent=c.textContent;clearTimeout(coTT);coTT=setTimeout(()=>{delete c.dataset.co;c.classList.remove('pop');ctx()},2800)}
 
 /* чуже «виконано» лишається на місці, поки ти 3 с не торкаєшся списку — рядки не стрибають під пальцем */
-function holdArm(){clearTimeout(holdT);holdT=setTimeout(()=>{if(Object.keys(HOLD).length){HOLD={};if(view==='list'&&!QuestApp.busy())render()}},3000)}
+function holdArm(){clearTimeout(holdT);holdT=setTimeout(()=>{if(Object.keys(HOLD).length){HOLD={};if(view==='list')render()}},3000)}
 addEventListener('pointerdown',()=>{if(Object.keys(HOLD).length)holdArm()},true);
 
 /* ---- аркуш «Запросити в co-op» / «Гравці» ---- */
@@ -1951,6 +1959,7 @@ function coSheet(){
       if(own&&bl.length)h+=`<div class="gl">${T('coRemoved')}</div><ul class="mem">`+bl.map(([id,v])=>`<li class="wait">${avH({n:v.n||'?',c:'#55553f'},'big')}<span class="nm"><b>${esc(v.n||'?')}</b><small>${T('coBlocked')}</small></span><button class="cbt ghost sm" data-allow="${id}">${T('coAllow')}</button></li>`).join('')+'</ul>';
     }
     if(own)h+=`<p class="fine">${T('coFine',CO_MAX)}</p>`;
+    {const st=QC()&&QC().stat&&QC().stat(l.coop);if(st)h+=`<p class="fine" style="opacity:.7">${st.err?'⚠ '+esc(st.err):'✓'} ${st.at?new Date(st.at).toLocaleTimeString(LANG==='en'?'en-GB':'uk-UA'):''}</p>`}
     if(m&&own&&n>1||m&&own)h+=`<button class="cbt danger full${coSure==='end'?' sure':''}" id="coEnd">${coSure==='end'?T('coEndSure'):T('coEnd')}</button>`;
     if(m&&!own)h+=`<button class="cbt danger full${coSure==='leave'?' sure':''}" id="coLeave">${coSure==='leave'?T('coLeaveSure'):T('coLeave')}</button>`;
   }

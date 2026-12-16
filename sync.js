@@ -166,7 +166,7 @@ async function start() {
   const rid = n => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', u = new Uint8Array(n); crypto.getRandomValues(u); return Array.from(u, x => a[x % 32]).join(''); };
   let hereLid = null, hereT = null;
   let coopUnsub = null, coopTimer = null, coopBusy = false, coopAgain = false, coop1 = false;
-  const coopWait = {}, presUnsub = {}, leaving = new Set(), metaCache = {};
+  const coopStat = {}, coopWait = {}, presUnsub = {}, leaving = new Set(), metaCache = {};
   function coopStop() {
     if (coopUnsub) coopUnsub(); coopUnsub = null; coop1 = false;
     for (const k in presUnsub) { presUnsub[k](); delete presUnsub[k]; }
@@ -174,7 +174,8 @@ async function start() {
   function coopStart() {
     if (!leader || !uid || coopUnsub || !App.coop) return;
     const q = F.query(F.collection(db, 'coop'), F.where('mids', 'array-contains', uid));
-    coopUnsub = F.onSnapshot(q, snap => {
+    // з метаданими: так дізнаємось, коли перший знімок прийшов уже з сервера, а не з кешу
+    coopUnsub = F.onSnapshot(q, { includeMetadataChanges: true }, snap => {
       for (const c of snap.docChanges()) {
         const lid = c.doc.id;
         if (c.type === 'removed') { coopGone(lid); continue; }
@@ -186,7 +187,7 @@ async function start() {
         App.coop.ids().forEach(lid => { if (!ids.has(lid) && !App.coop.fresh(lid)) coopGone(lid); });
         coopSchedule(0);
       }
-    }, e => set({ st: 'error', err: e.code }));
+    }, e => { console.warn('co-op listen', e); set({ st: 'error', err: e.code }); });
   }
   function coopRemote(lid, d, mine) {
     const meta = { owner: d.owner, members: d.members || {}, blocked: d.blocked || {}, code: d.code || '', me: uid };
@@ -196,7 +197,6 @@ async function start() {
     if (mine || !d.list) return;
     const R = JSON.parse(d.list), B = cbGet(lid);
     if (B && canon(R) === B) return;                                   // нічого нового (це наш же запис)
-    if (App.busy()) { coopWait[lid] = d; return; }                     // людина друкує — застосуємо, щойно відпустить
     delete coopWait[lid];
     const L = App.coop.get(lid);
     const x = !L ? R : B ? (canon(L) === B ? R : mList(JSON.parse(B), L, R)) : mList(null, L, R);
@@ -216,7 +216,7 @@ async function start() {
   }
   function coopSchedule(ms) { clearTimeout(coopTimer); coopTimer = setTimeout(coopPush, ms); }
   async function coopPush() {
-    if (!uid || !leader || !coop1 || !App.coop) return;
+    if (!uid || !leader || !App.coop) return;            // не чекаємо першого знімка з сервера — транзакція й так читає з сервера
     if (coopBusy) { coopAgain = true; return; }
     if (!navigator.onLine) return;
     coopBusy = true; coopAgain = false;
@@ -233,7 +233,8 @@ async function start() {
           return m;
         });
         if (M) { if (canon(M) !== canon(L)) App.coop.apply(lid, M, { by: null, prev: L }); cbSet(lid, canon(M)); }
-      } catch (e) { if (e && e.code !== 'permission-denied') coopAgain = true; }
+        coopStat[lid] = { at: Date.now() };
+      } catch (e) { coopStat[lid] = { at: Date.now(), err: (e && (e.code || e.message)) || 'error' }; console.warn('co-op push', lid, e); if (e && e.code !== 'permission-denied') coopAgain = true; }
     }
     coopBusy = false;
     if (coopAgain) coopSchedule(2000);
@@ -271,6 +272,7 @@ async function start() {
   const freeColor = m => { const used = new Set(Object.values(m).map(x => x.c)); for (let i = 0; i < 10; i++) if (!used.has(i)) return i; return 0; };
   const coopApi = {
     uid: () => uid,
+    stat: lid => coopStat[lid] || null,
     // перетворити особистий список на co-op (коли власник уперше ділиться)
     async create(list, code) {
       if (!uid) throw { code: 'auth' };
