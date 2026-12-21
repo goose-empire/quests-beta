@@ -1178,7 +1178,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
   <div class="bskip" data-t="tapCont">торкнись, щоб продовжити</div></div>
 <div class="lvup br" id="lvup"><div class="in"><b id="lvupT"></b><span id="lvupS"></span></div></div>
 
-<script>window.APPV='v64';
+<script>window.APPV='v65';
 {
 const XP={1:10,2:25,3:50};
 /* ---- мови ---- */
@@ -2197,7 +2197,7 @@ function renderSync(){
   const pi=$('pName'),pv=pi&&pi.value,pf=pi&&document.activeElement===pi,ps=pf&&[pi.selectionStart,pi.selectionEnd];
   pnSkip=true;
   b.innerHTML=u
-    ?`<div class="accard in"><span class="bigav">${esc((coName()||u.email||'?').trim()[0].toUpperCase())}</span><div class="ai">${pnEdit?`<input class="nmin" id="pName" maxlength="20" value="${esc(coName())}" placeholder="${esc(gName())}" aria-label="${T('nmA')}" enterkeyhint="done" autocomplete="nickname"><small class="nmh">${T('nmHint')}</small>`:`<button class="pnm" id="pNameB" aria-label="${T('nmEdit')}"><b>${esc(coName()||T('gacc'))}</b><span class="edq"><svg viewBox="0 0 24 24"><path d="M5 19h3.5L18 9.5 14.5 6 5 15.5z"/></svg></span></button>`}<small>${esc(u.email)}</small><span class="sst ${SY.st}"><i></i>${T('st')[SY.st]||''}</span></div><button class="aout" id="gOut" aria-label="${T('gout')}"><svg class="ic" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg><span>${T('goutS')}</span></button></div>`
+    ?`<div class="accard in"><span class="bigav">${esc(ini(coName()||u.email))}</span><div class="ai">${pnEdit?`<input class="nmin" id="pName" maxlength="20" value="${esc(coName())}" placeholder="${esc(gName())}" aria-label="${T('nmA')}" enterkeyhint="done" autocomplete="nickname"><small class="nmh">${T('nmHint')}</small>`:`<button class="pnm" id="pNameB" aria-label="${T('nmEdit')}"><b>${esc(coName()||T('gacc'))}</b><span class="edq"><svg viewBox="0 0 24 24"><path d="M5 19h3.5L18 9.5 14.5 6 5 15.5z"/></svg></span></button>`}<small>${esc(u.email)}</small><span class="sst ${SY.st}"><i></i>${T('st')[SY.st]||''}</span></div><button class="aout" id="gOut" aria-label="${T('gout')}"><svg class="ic" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg><span>${T('goutS')}</span></button></div>`
     :`<div class="accard"><div class="ah"><span class="bigav out"><svg class="ic" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg></span><div class="ai"><b>${T('accOutT')}</b><small>${T('accOutS')}</small></div></div><button class="gbtn" id="gIn">${GSVG}${T('gin')}</button><p class="why">${T('accWhy')}</p></div>`;
   $('outBox').innerHTML='';pnSkip=false;
   const ni=$('pName');if(ni){if(pi){ni.value=pv;if(pf){ni.focus({preventScroll:true});ni.setSelectionRange(...ps)}}else{ni.focus();ni.select()}}
@@ -2589,7 +2589,7 @@ const COARSE=matchMedia('(pointer:coarse)').matches;
 /* аватар у HUD: без входу — силует із червоною крапкою, з входом — ініціал і значок хмари */
 function renderAv(){const h=$('hav');if(!h)return;const u=SY.user;
   h.className='hav '+(u?'in '+SY.st:'out');
-  h.innerHTML=u?`<b>${esc((coName()||u.email||'?').trim()[0].toUpperCase())}</b><i class="sd"></i>`:PERSON+(lsGet(OK.prof)?'':'<i class="dot"></i>')}
+  h.innerHTML=u?`<b>${esc(ini(coName()||u.email))}</b><i class="sd"></i>`:PERSON+(lsGet(OK.prof)?'':'<i class="dot"></i>')}
 
 /* картка-знайомство замість «Це приклади» */
 function introHTML(){
