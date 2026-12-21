@@ -133,7 +133,17 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .land.out .lw>*,.land.out .lcta>*,.land.out .lst{animation:fdis var(--o,.2s) ease-in forwards}
 .land.out .ltop{--o:.1s}.land.out .demo2{--o:.16s}.land.out .lw>div:nth-child(2){--o:.28s}
 .land.out::after{content:"";position:fixed;inset:0;background:#000;animation:fon .01s .28s linear both}
-@media (min-width:900px){.land .lw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.land .ltop{grid-column:1/-1}.land .demo2{justify-self:end}.land .lcta{position:static;background:none;padding:0 20px 48px;width:100%;max-width:1120px;margin:0 auto;align-items:flex-start}.land .gw{max-width:440px}.land .clean{margin-left:-10px}}
+/* комп: ліворуч бренд, текст і кнопка одним блоком, праворуч демо; усе по центру екрана */
+@media (min-width:900px){
+.land{display:grid;grid-template-columns:minmax(0,540px) minmax(0,500px);grid-template-rows:auto auto auto;column-gap:clamp(40px,6vw,96px);row-gap:clamp(20px,3.5vh,36px);justify-content:center;align-content:center;padding:max(24px,env(safe-area-inset-top)) 40px 32px}
+.land .lw{display:contents}
+.land .ltop{grid-column:1/-1;grid-row:1}
+.land .lw>div:nth-child(2){grid-column:1;grid-row:2;align-self:end}
+.land .demo2{grid-column:2;grid-row:2/4;align-self:center;justify-self:stretch;max-width:none}
+.land .lcta{grid-column:1;grid-row:3;align-self:start;position:static;background:none;padding:0;width:100%;align-items:flex-start}
+.land .gw{max-width:440px}.land .clean{margin-left:-10px}
+.land .lwm .band{left:-40px}}
+.land .go:focus-visible,.fin .go:focus-visible{outline:none}
 
 
 /* ---- профіль: одна шкала відступів (24 між блоками, 8 усередині) ---- */
@@ -1040,7 +1050,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
 @media (hover:hover) and (pointer:fine){.key:hover{color:#ffd27a}.key:hover kbd{background:#2a1a05;box-shadow:0 0 0 1px var(--a),0 0 10px #ffb02e88}.key:active{transform:scale(.95)}.key:active kbd{background:var(--a);color:#120c03;box-shadow:0 0 12px #ffb02eaa}}
 .key{-webkit-tap-highlight-color:transparent}.key.press{transform:scale(.95)}.key.press kbd{background:var(--a);color:#120c03;box-shadow:0 0 12px #ffb02eaa}
 .ctx{margin-left:auto;font-weight:700;color:#ffb02e;text-shadow:1px 1px 0 #0008;font-size:13px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.snack{position:fixed;left:50%;bottom:86px;transform:translate(-50%,40px);opacity:0;pointer-events:none;z-index:40;display:flex;align-items:center;gap:16px;background:#120c03;border:1px solid var(--a);box-shadow:var(--glow);padding:4px 6px 4px 14px;font-size:14px;transition:.25s;white-space:nowrap}
+.snack{position:fixed;left:50%;bottom:86px;transform:translate(-50%,40px);opacity:0;pointer-events:none;z-index:80;display:flex;align-items:center;gap:16px;background:#120c03;border:1px solid var(--a);box-shadow:var(--glow);padding:4px 6px 4px 14px;font-size:14px;transition:.25s;white-space:nowrap}
 .snack.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .snack button{color:var(--a);font-weight:800;min-height:40px;padding:0 10px;text-transform:uppercase}
 </style>
@@ -1162,7 +1172,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
   <div class="bskip" data-t="tapCont">торкнись, щоб продовжити</div></div>
 <div class="lvup br" id="lvup"><div class="in"><b id="lvupT"></b><span id="lvupS"></span></div></div>
 
-<script>window.APPV='v62';
+<script>window.APPV='v63';
 {
 const XP={1:10,2:25,3:50};
 /* ---- мови ---- */
@@ -2170,7 +2180,8 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---- синхронізація: міст до sync.js ---- */
-let SY={enabled:false,user:null,st:'local'};
+let SY={enabled:false,user:null,st:'local',pending:true};   // pending — Google ще не відповів, хто ти
+const LASTU='quests-last-user';
 const summary=x=>T('summary',x.lists.filter(l=>!l.archived).length,lv(x.xp).l,(x.log||[]).length);
 function renderSync(){
   renderAv();
@@ -2258,7 +2269,11 @@ window.QuestApp={
     const co=S.lists.filter(l=>l.coop),ids=new Set(co.map(l=>l.id));ns.lists=[...ns.lists.filter(l=>!l.coop&&!ids.has(l.id)),...co];S=ns;trSamples();store();refresh(true)},
   fresh:freshFromStore,
   busy(){const a=document.activeElement;return !!(a&&(a.classList&&a.classList.contains('tx')||a.id==='title'))||$('boss').classList.contains('show')||!!document.querySelector('.fx2.bx,#fin,#land')||!$('cMenu').hidden||$('sheet').classList.contains('show')},
-  status(x){const was=SY.user&&SY.user.id;SY=x;renderSync();const now=SY.user&&SY.user.id;
+  status(x){const was=SY.user&&SY.user.id;
+    // поки Google не відповів — показуємо того, хто був увійшов минулого разу, а не «Гість»
+    if(x.pending){const c=lsJ(LASTU,null);if(c)x={...x,enabled:true,user:c,st:'saving'}}
+    else if(x.enabled){if(x.user)lsJset(LASTU,x.user);else try{localStorage.removeItem(LASTU)}catch(e){}}
+    SY=x;renderSync();if(!x.pending)coachSoon();const now=SY.user&&SY.user.id;
     if(now!==was&&typeof joinLoad==='function'){if(JOIN&&JOIN.st==='sign'&&now)joinLoad();if($('coopSheet').classList.contains('show'))coSheet()}},
   choose,
   att:ATT
@@ -2672,9 +2687,9 @@ function coStep(){
   if(view==='list'&&lsGet(OK.check)&&!lsGet(OK.rank)){const rk=coPick&&document.querySelector('#act .it.on:not(.dn) .rk');if(rk)return {k:'rank',t:rk,txt:T('cRank2'),fx:false,row:1};const r=document.querySelector('#act .it:not(.dn)');if(r)return {k:'rank',t:r,txt:T('cRank1'),fx:false,row:1,p1:1}}
   if(view==='list'&&lsGet(OK.rank)&&!lsGet(OK.back))return {k:'back',t:$('dockBtn'),txt:T('cBack'),fx:true,up:true};
   if(view==='home'&&lsGet(OK.check)&&!lsGet(OK.av))return {k:'av',t:$('hav'),txt:T('cAv'),fx:true,ok:true};
-  if(view==='profile'&&lsGet(OK.check)&&!SY.user&&!lsGet(OK.psign)){const g=$('gIn');if(g)return {k:'psign',t:g,txt:T('cPSign'),fx:false}}
+  if(view==='profile'&&lsGet(OK.check)&&!SY.user&&!SY.pending&&!lsGet(OK.psign)){const g=$('gIn');if(g)return {k:'psign',t:g,txt:T('cPSign'),fx:false}}
   if(view==='profile'&&lsGet(OK.check)&&(SY.user||lsGet(OK.psign))&&!lsGet(OK.mine)&&!lsGet(OK.pback))return {k:'pback',t:$('dockBtn'),txt:T('cPBack'),fx:true,up:true};
-  if(view==='home'&&lsGet(OK.av)&&!SY.user&&!lsGet(OK.sign)&&!lsGet(OK.psign)&&S.log.length>=3)return {k:'sign'};
+  if(view==='home'&&lsGet(OK.av)&&!SY.user&&!SY.pending&&!lsGet(OK.sign)&&!lsGet(OK.psign)&&S.log.length>=3)return {k:'sign'};
   if(view==='home'&&lsGet(OK.av)&&lsGet(OK.card)&&!lsGet(OK.mine))return {k:'mine',t:$('dockBtn'),txt:T('cNew'),fx:true,up:true};
   return null;
 }

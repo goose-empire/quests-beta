@@ -8,7 +8,7 @@ import cfg from './firebase-config.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const App = window.QuestApp;
-const info = { enabled: false, user: null, st: 'local' };
+const info = { enabled: false, user: null, st: 'local', pending: true }; // pending: ще не знаємо, хто увійшов
 // кілька вікон апки на одному пристрої: у хмару пише лише «ведучий» (Web Locks), решта бере його зміни зі сховища
 let leader = !(navigator.locks && navigator.locks.request);
 const bc = 'BroadcastChannel' in window ? new BroadcastChannel('quests-sync') : null;
@@ -66,8 +66,8 @@ export function merge3(b, l, r) {
 window.__merge3 = merge3; window.__mergeList = mList; // для тестів
 
 /* ---------- запуск ---------- */
-if (cfg && cfg.apiKey) start().catch(e => set({ enabled: false, st: 'local', err: String(e && e.code || e) }));
-else App.status({ ...info });
+if (cfg && cfg.apiKey) start().catch(e => set({ enabled: false, pending: false, st: 'local', err: String(e && e.code || e) }));
+else { info.pending = false; App.status({ ...info }); }
 
 async function start() {
   const [{ initializeApp }, A, F] = await Promise.all([
@@ -337,7 +337,7 @@ async function start() {
   };
 
   window.QuestSync = {
-    v: 'v62',
+    v: 'v63',
     coop: coopApi,
     async login() {
       const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
@@ -401,8 +401,8 @@ async function start() {
 
   A.onAuthStateChanged(auth, u => {
     if (unsub) unsub(); unsub = null; if (attUnsub) attUnsub(); attUnsub = null; coopStop(); ready = false; synced1 = false; ref = null; uid = u ? u.uid : null;
-    if (!u) { set({ user: null, st: 'local' }); return; }
-    set({ user: { name: u.displayName || '', email: u.email || '', id: u.uid }, st: leader ? 'saving' : 'synced' });
+    if (!u) { set({ user: null, st: 'local', pending: false }); return; }
+    set({ user: { name: u.displayName || '', email: u.email || '', id: u.uid }, st: leader ? 'saving' : 'synced', pending: false });
     beginState(); attListen(); if (!leader) attFlush();
     coopStart();
   });
