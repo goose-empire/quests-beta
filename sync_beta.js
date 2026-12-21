@@ -58,7 +58,9 @@ export function merge3(b, l, r) {
   const o = mObj(strip(b), strip(l), strip(r)); delete o.items;
   o.lists = mArr(b.lists, l.lists, r.lists, x => x.id, mList);
   o.log = mArr(b.log, l.log || [], r.log || [], x => x.id + '|' + x.d, null);
-  o.days = [...new Set([...(l.days || []), ...(r.days || [])])];
+  // дні серії: тристороннє злиття, щоб день, знятий разом з останньою галочкою, не повертався з хмари
+  { const bd = new Set(b.days || []), ld = new Set(l.days || []), rd = new Set(r.days || []);
+    o.days = [...new Set([...ld, ...rd])].filter(d => !bd.has(d) || (ld.has(d) && rd.has(d))); }
   o.xp = Math.max(0, (l.xp || 0) + (r.xp || 0) - (b.xp || 0));
   o.mod = Math.max(l.mod || 0, r.mod || 0);
   return o;
@@ -337,7 +339,7 @@ async function start() {
   };
 
   window.QuestSync = {
-    v: 'v65',
+    v: 'v66',
     coop: coopApi,
     async login() {
       const p = new A.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
