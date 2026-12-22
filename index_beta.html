@@ -354,6 +354,14 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>/* Гараж (перенесено з прототипу) */
+body.garbg{background:radial-gradient(120% 50% at 80% 0%,#3a3218aa,transparent 60%),radial-gradient(90% 40% at 0% 30%,#2a2410aa,transparent 70%),#000;background-attachment:fixed}
+body.garbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .48 0 0 0 0 .3 0 0 0 1.6 -.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ult .uc{display:flex;align-items:center;justify-content:flex-end;grid-row:1;grid-column:2}.ult .srow .sl{grid-row:1;align-self:center}
+.ult .uv{min-width:44px;text-align:center;font-weight:800;color:#f2efe6}
+.ult .ub{flex:none;min-width:40px;height:34px;padding:0 10px;margin-left:6px;font:inherit;font-weight:800;color:#120c03;background:var(--a);border:0;cursor:pointer}
+.ult .ub.w{background:none;color:var(--a);border:1px solid var(--a)}
+.ult .uk{color:#ff5a1f}
+.gx .ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :root{--mn:#2ee6ff;--ok:#9bd423;--gold:#f5c518;--hatch:repeating-linear-gradient(-45deg,#2b2b27 0 7px,#171714 7px 14px)}
 .gx .stack{position:relative;flex:none;width:58px;height:50px;display:grid;place-items:center}
 .gx .stack i{position:absolute;width:28px;height:28px;transform:rotate(45deg);background:var(--gold);border:2px solid #000;box-shadow:0 0 0 1px var(--gold);border-radius:3px}
@@ -369,7 +377,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @keyframes g-glow{50%{box-shadow:0 0 0 1px var(--gold),0 0 14px var(--gold)}}
 .gx .car{position:relative;user-select:none;touch-action:pan-y}
 .gx .car.cat{height:168px;margin-top:10px}
-.gx .car.itm{height:132px;margin-top:4px}
+.gx .car.itm{height:132px;margin-top:8px}
 .gx .mi{position:absolute;left:50%;display:grid;place-items:center;color:#8a8a80;transition:transform .22s cubic-bezier(.2,.9,.2,1),opacity .22s,color .22s}
 .gx .cat .mi{top:58px;width:84px;height:84px;margin:-42px 0 0 -42px}
 .gx .cat .mi svg{width:62px;height:62px;stroke-width:1.6}
@@ -408,10 +416,11 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gx .arr.l.kick .og{transform:translateX(-12px)}
 .gx .arr.r.kick .og{transform:translateX(12px)}
 .gx .arr.kick .o{fill:#fff}
-.gx .gtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0 0}
-.gx .gtile{position:relative;height:52px;display:grid;place-items:center;background:var(--hatch);border:1px solid #0a0a08;color:#77776c;transition:color .15s}
+.gx .gtiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 6px}
+#gar .head{margin-bottom:16px}
+.gx .gtile{position:relative;height:52px;display:grid;place-items:center;background:var(--hatch);border:1px solid #0a0a08;color:#f2efe6;transition:color .15s}
 .gx .gtile svg{width:26px;height:26px;stroke-width:2}
-.gx .gtile.c{background:var(--diag),var(--warm);color:var(--a);border-color:#8f5c1a;filter:drop-shadow(1px 1px 0 #0008)}
+.gx .gtile.c{background:var(--diag),var(--warm);color:#fff;border-color:#8f5c1a;filter:drop-shadow(1px 1px 0 #0008)}
 .gx .gtile .k{position:absolute;inset:-6px;pointer-events:none;opacity:0;transition:opacity .12s,inset .14s cubic-bezier(.2,.9,.2,1)}
 .gx .gtile .k{display:none}
 .gx .gtile .tpro{position:absolute;right:4px;top:4px;padding:1px 4px 0;font-size:9px;font-weight:800;letter-spacing:.04em;line-height:1.3;color:#120c03;background:var(--gold);transform:skewX(-10deg)}
@@ -426,7 +435,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @keyframes g-bpulse{50%{box-shadow:0 0 0 5px #9bd42330}}
 .gx .bang.out{animation:g-bout .38s cubic-bezier(.5,0,.75,0) forwards}
 @keyframes g-bout{0%{transform:scale(1)}30%{transform:scale(1.35);box-shadow:0 0 12px var(--ok)}100%{transform:scale(0);opacity:0}}
-.gx .catlab{margin:12px 0 2px;text-align:center;font-weight:800;font-size:18px;color:#e8e6dc;text-shadow:2px 2px 0 #000}
+.gx .catlab{margin:24px 6px 8px;text-align:center;font-weight:800;font-size:18px;color:#e8e6dc;text-shadow:2px 2px 0 #000}
 .gx .pbadge{display:inline-block;margin-left:8px;padding:2px 6px 1px;font-size:11px;font-weight:800;letter-spacing:.04em;color:#120c03;background:var(--gold);transform:skewX(-10deg) translateY(-2px);text-shadow:none;box-shadow:0 0 10px #f5c51866}
 .gx .mkb{display:flex;align-items:center;gap:10px;flex:none;height:40px;padding:0 12px 0 10px;border:2px solid var(--gold);background:#1a1405;box-shadow:0 0 10px #f5c51833}
 .gx .mkb .md{position:relative;width:22px;height:22px;display:grid;place-items:center}
@@ -436,8 +445,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gx .mkb.zero .md i{background:#3a3a32;box-shadow:0 0 0 1px #55554c;animation:none}
 .gx .mkb.zero .md b{background:#55554c;color:#cfcab8}
 .gx .head .ttl.r{text-align:right}
-.gx .rule{height:1px;margin:0 8px;background:linear-gradient(90deg,#0000,#55553f,#0000)}
-.gx .mock{position:relative;margin:4px 26px 0;border:2px solid #2a2a24;border-radius:22px;padding:8px;background:#0a0a08;box-shadow:0 10px 30px #000}
+.gx .rule{height:1px;margin:0 6px;background:linear-gradient(90deg,#0000,#55553f,#0000)}
+.gx .mock{position:relative;margin:12px 32px 0;border:2px solid #2a2a24;border-radius:22px;padding:8px;background:#0a0a08;box-shadow:0 10px 30px #000}
 .gx .scr{--ma:#ffb02e;--mc:#2ee6ff;--mn:#2ee6ff;--mb:#000;--mi:#ffe2a8;position:relative;height:252px;border-radius:14px;overflow:hidden;background:var(--mb);color:var(--mi);font-size:11px;transition:background .3s;cursor:pointer}
 .gx .scr .mh{display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-bottom:1px solid #ffffff14}
 .gx .scr .mh .l{font-weight:800;font-size:10px;color:#120c03;background:var(--ma);padding:1px 5px;transform:skewX(-10deg)}
@@ -555,7 +564,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gx .scr .mf .mk{display:inline-grid;place-items:center;height:18px;padding:0 5px;margin-right:7px;font:700 10px/1 var(--mono);color:var(--ma);background:#000;border:1.5px solid var(--ma);box-shadow:0 0 6px color-mix(in srgb,var(--ma) 35%,#0000)}
 .gx .scr .mf{position:absolute;left:0;right:0;bottom:0;height:30px;display:flex;align-items:center;padding:0 10px;background:var(--diag),linear-gradient(90deg,color-mix(in srgb,var(--ma) 56%,#000),color-mix(in srgb,var(--ma) 44%,#000) 55%,color-mix(in srgb,var(--ma) 29%,#000));font-weight:700;font-size:10px;color:var(--ma)}
 .gx .tapme{position:absolute;right:10px;bottom:34px;font-size:10px;color:var(--dim)}
-.gx .act{display:flex;justify-content:center;gap:10px;margin:14px 4px 0}
+.gx .act{display:flex;justify-content:center;gap:10px;margin:24px 6px 0}
 .gx .btn{min-height:48px;padding:0 20px;font-weight:800;font-size:14px;text-transform:uppercase;color:#120c03;background:var(--a);transform:skewX(-8deg);will-change:transform;backface-visibility:hidden;box-shadow:0 0 12px #ffb02e55}
 .gx .btn span{display:block;transform:skewX(8deg)}
 .gx .btn[disabled]{background:#2a2016;color:#7a6440;box-shadow:none;cursor:default}
@@ -573,7 +582,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @keyframes g-sweep{to{left:120%}}
 @keyframes g-echo{from{transform:scale(1);opacity:1}to{transform:scale(1.18,1.5);opacity:0}}
 .gx .fb.ok i{border-color:var(--ok)!important;transition:border-color .1s}
-.gx .gnote{margin:14px 8px 0;font-size:12px;color:var(--dim)}
+.gx .gnote{margin:24px 6px 0;text-align:center;font-size:12px;color:var(--dim)}
 .gx .spark{position:absolute;width:4px;height:4px;background:var(--ma);animation:g-spk .5s ease-out forwards}
 @keyframes g-spk{to{transform:translate(var(--x),var(--y));opacity:0}}
 .gx .trail{position:absolute;height:3px;border-radius:2px;background:linear-gradient(90deg,#fff,var(--ma) 35%,#0000);box-shadow:0 0 8px var(--ma),0 0 16px var(--ma);z-index:3;transform-origin:left;animation:g-trail .55s cubic-bezier(.15,.6,.3,1) forwards}
@@ -605,9 +614,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gx .want{padding:10px 14px;border:3px solid var(--mi);background:var(--ma);transform:rotate(-4deg);text-align:center;animation:g-lvin 1.5s both}
 .gx .want b{display:block;font-size:18px;color:var(--mb);font-weight:800}
 .gx .want small{color:var(--mb);font-size:10px}
-.gx .count{display:flex;justify-content:flex-end;font-weight:800;font-size:13px;color:#f2efe6;text-shadow:1px 1px 0 #000;margin:16px 4px 8px}
+.gx .count{display:flex;justify-content:flex-end;font-weight:800;font-size:13px;color:#f2efe6;text-shadow:1px 1px 0 #000;margin:0 6px 8px}
 .gx .count b{color:var(--gold);margin-left:6px}
-.gx .gstage{position:relative;padding:22px 12px;margin:0 2px}
+.gx .gstage{position:relative;padding:22px 12px;margin:0 6px}
 .gx .gstage>.cn{position:absolute;width:14px;height:14px;border:2px solid #f2efe6}
 .gx .gstage>.cn:nth-of-type(1){left:0;top:0;border-right:0;border-bottom:0}
 .gx .gstage>.cn:nth-of-type(2){right:0;top:0;border-left:0;border-bottom:0}
@@ -639,11 +648,11 @@ button{cursor:pointer;border:0;background:none;padding:0}
 @keyframes g-pop{0%{transform:scale(1.35);filter:drop-shadow(0 0 18px #fff) brightness(2)}100%{transform:none;filter:none}}
 .gx .fx{position:absolute;top:0;left:0;pointer-events:none;transition:transform .14s cubic-bezier(.2,.9,.2,1),width .14s,height .14s,opacity .1s}
 .gx .fx i{width:11px;height:11px;border-color:var(--gold);border-width:2px}
-.gx .info{min-height:118px;margin:30px 8px 0;text-align:center}
+.gx .info{min-height:104px;margin:24px 6px 0;text-align:center}
 .gx .info h3{margin:0 0 6px;font-size:17px;font-weight:800;color:#f2efe6;text-shadow:2px 2px 0 #000;transition:opacity .12s}
 .gx .info p{margin:0;font-size:13px;color:#cfc6a8;transition:opacity .12s}
 .gx .info .fade{opacity:0}
-.gx .prog{height:6px;margin:10px 30px 0;background:#2a1e0b;transform:skewX(-20deg)}
+.gx .gseg{margin:12px 30px 0}
 .gx .prog i{display:block;height:100%;background:var(--a)}.gx.qfx{position:fixed;z-index:60;pointer-events:none}
 .gx .scr.qscr{position:absolute;inset:0;height:auto;border-radius:0;background:none;font-size:inherit;cursor:default;overflow:visible}
 .gx .scr.qscr .mr{position:absolute;inset:0;display:block;min-height:0;padding:0;margin:0;border:0;background:none;overflow:visible}
@@ -1494,15 +1503,16 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
   <div id="profBody"></div>
   <div id="garBox"></div>
   <div id="outBox"></div>
+  <div id="ultBox"></div>
   <p class="ver" id="appVer"></p>
 </section>
 <section class="view gx" id="gar" hidden></section>
 </div>
 
 <style>
-.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:600px;padding:10px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,#000 70%,#0000);z-index:10;transform:translate3d(-50%,0,0);backface-visibility:hidden}
+.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:600px;padding:10px 0 0;background:linear-gradient(0deg,#000 70%,#0000);z-index:10;transform:translate3d(-50%,0,0);backface-visibility:hidden}
 @media (min-width:601px){.dock{padding-left:12px;padding-right:12px}}
-.bar2{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 16px 4px 12px;background:var(--diag),var(--warm)}
+.bar2{display:flex;align-items:center;gap:10px;min-height:52px;padding:4px 16px calc(4px + env(safe-area-inset-bottom)) 12px;background:var(--diag),var(--warm)}
 .key{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#ffb02e;text-shadow:1px 1px 0 #0008;min-height:44px;padding-left:4px;white-space:nowrap}
 .key kbd{font:800 12px/1 var(--mono);font-stretch:75%;background:#000;color:var(--a);border:2px solid var(--a);padding:6px 7px;transition:background .12s,color .12s,box-shadow .12s}
 .key{cursor:pointer;transition:transform .08s,color .12s}
@@ -1641,7 +1651,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
   <div class="bskip" data-t="tapCont">торкнись, щоб продовжити</div></div>
 <div class="lvup br" id="lvup"><div class="in"><b id="lvupT"></b><span id="lvupS"></span></div></div>
 
-<script>window.APPV='v70';
+<script>window.APPV='v72';
 {
 const XP={1:10,2:25,3:50};
 /* анти-фарм: повний XP до XPCAP за день, далі по XPOVER; повний бос лише BOSSDAY разів на день;
@@ -1933,7 +1943,7 @@ function route(h,dir){setTimeout(coach,450);
   const m=/^list-(\d+)$/.exec(h||''),l=m&&S.lists.find(x=>x.id==m[1]),nv=l?'list':h==='profile'?'profile':h==='garage'||h==='tokens'?'garage':'home';
   const from=cur;if(cur!=null&&(!l||l.id!==cur))cleanup(cur);
   cur=l?l.id:null;view=nv;if(nv==='garage'){GV=h==='tokens'?'m':'g';gClaim=null;if(GV==='m')GST.foc=0}active=null;pickCb=null;closePicker();closeMenu();closeCM();
-  $('home').hidden=nv!=='home';$('listv').hidden=nv!=='list';$('prof').hidden=nv!=='profile';$('gar').hidden=nv!=='garage';
+  $('home').hidden=nv!=='home';$('listv').hidden=nv!=='list';$('prof').hidden=nv!=='profile';$('gar').hidden=nv!=='garage';document.body.classList.toggle('garbg',nv==='garage');
   const v=$(nv==='list'?'listv':nv==='profile'?'prof':nv==='garage'?'gar':'home');v.classList.remove('fromR','fromL');void v.offsetWidth;v.classList.add(dir||(nv==='home'?'fromL':'fromR'));
   $('hud').classList.toggle('inprof',nv==='profile');
   $('dockBtn').querySelector('kbd').textContent=nv==='home'?'+':'Esc';$('dockTxt').textContent=nv==='home'?T('newList'):T('back');
@@ -2036,7 +2046,7 @@ function bestStreak(){
 function renderProfile(){
   /* версія — з назви кешу service worker'а, тож вона завжди збігається з VERSION у sw.js */
   try{caches.keys().then(ks=>{const k=ks.find(x=>/^quests-v\d+$/.test(x));const cv=window.APPV,sv=window.QuestSync&&QuestSync.v;$('appVer').textContent='Build: '+(cv||(k?k.replace('quests-',''):''))+(sv&&sv!==cv?' · sync '+sv:'')+(k&&cv&&k!=='quests-'+cv?' · sw '+k.replace('quests-',''):'')+(location.hostname.endsWith('github.io')?' · Beta':' · Stable')}).catch(()=>{})}catch(e){}
-  renderBak();renderGar();
+  renderBak();renderGar();renderUltra();
   const {l:pl_,rest:pr_,n:pn_}=lv(S.xp);
   $('rankBox').innerHTML=`<div class="pcard"><span class="lvbox">LVL ${pl_}</span><span class="pt">${title(pl_)}</span><span class="px"><b>${pr_}/${pn_}</b> XP</span></div>`+(S.log.length?'':`<p class="pempty">${T('statsEmpty')}</p>`);
   $('rankBox').hidden=false;if(!S.log.length){$('profBody').innerHTML='';return}
@@ -3211,38 +3221,46 @@ function lvlFX(n,vv){
 /* ---- Гараж: окрема сторінка з бонусними жетонами (перенесено з прототипу «[Прототип]: Гараж») ---- */
 const LG=(u,e)=>LANG==='en'?e:u;
 const GARSVG=p=>`<svg class="ic" viewBox="0 0 24 24">${p}</svg>`;
-const GIC={
-  n1:'<rect x="4" y="4" width="16" height="16"/><path d="M8 12.5l3 3 5-6.5"/>',
-  n2:'<path d="M3 8h9M5 12h11M3 16h9M15 6l6 6-6 6"/>',
+const GIC={garage:'<path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-7h10v7M7 16h10"/>',
+  boost:'<path d="M3 8h9M5 12h11M3 16h9M15 6l6 6-6 6"/>',
+  chk:'<rect x="4" y="4" width="16" height="16"/><path d="M8 12.5l3 3 5-6.5"/>',
+  lvl:'<path d="M6 19l6-4 6 4M6 13.5l6-4 6 4M6 8l6-4 6 4"/>',
+  str:'<path d="M3 12h18"/><path d="M6 7.5h12M6 16.5h8" opacity=".45"/>',
+  beams:'<path d="M3 12h3M8 10l12-5M8 14l12 5M8 12h12"/>',chev:'<path d="M3 7l5 5-5 5M9.5 7l5 5-5 5M16 7l5 5-5 5"/>',
+  shock:'<rect x="9" y="9" width="6" height="6"/><rect x="4" y="4" width="16" height="16" opacity=".45"/>',
+  glitch:'<path d="M4 7h10M8 12h12M4 17h9"/><path d="M17 4.5v4M6.5 14.5v4"/>',flag:'<path d="M5 21V4h14v9H5"/><path d="M9.7 4v9M14.3 4v9M5 8.5h14"/>',
+  slam:'<rect x="5" y="5" width="14" height="14"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5"/><rect x="2" y="2" width="20" height="20" opacity=".35"/>',aim:'<rect x="8.5" y="8.5" width="7" height="7"/><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/>',flash:'<rect x="8" y="8" width="8" height="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',n1:'<path d="M6 15.5l6-5 6 5"/>',n2:'<path d="M6 18l6-5 6 5M6 11.5l6-5 6 5"/>',stripes:'<path d="M3 19L9 5M8 19l6-14M13 19l6-14"/>',dust:'<path d="M3 12h6"/><circle cx="12" cy="10" r=".8"/><circle cx="15" cy="13" r=".8"/><circle cx="18" cy="9" r=".8"/><circle cx="20.5" cy="14" r=".8"/><circle cx="16" cy="16.5" r=".6"/>',plain:'<path d="M4 12h16"/><path d="M6 8h12M6 16h9" opacity=".4"/>',
+  line:'<path d="M4 12h16"/><path d="M6 8h12M6 16h9" opacity=".4"/>',sweep:'<path d="M3 12h15"/><path d="M16 9l4 3-4 3"/>',hl:'<rect x="3" y="9.5" width="18" height="5"/>',
+  tread:'<path d="M3 10h2M7 10h2M11 10h2M15 10h2M19 10h2M3 14h2M7 14h2M11 14h2M15 14h2M19 14h2"/>',neon:'<path d="M3 12h18"/><path d="M3 9h18M3 15h18" opacity=".3"/>',dash:'<path d="M9 12h12"/><path d="M3 9h4M2 12h4M3 15h4" opacity=".5"/>',
   boss:'<path d="M5 12a7 7 0 0 1 14 0v3h-2.5v3.5h-9V15H5z"/><circle cx="9.3" cy="11.5" r="1.4"/><circle cx="14.7" cy="11.5" r="1.4"/><path d="M11 18.5v-2M13 18.5v-2"/>',
   pro:'<path d="M4 18h16M5 15l-1-8 5 4 3-6 3 6 5-4-1 8z"/>',
-  garage:'<path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-7h10v7M7 16h10"/>',
   lock:'<rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   q:'<path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.6M12 16.2v.3"/>',
-  sweep:'<path d="M3 12h15"/><path d="M16 9l4 3-4 3"/>',
-  boost:'<path d="M3 8h9M5 12h11M3 16h9M15 6l6 6-6 6"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  sparks:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
   nitro:'<path d="M3 8h11M6 12h15M3 16h9M17 8h2M15 16h3"/>',
-  neon:'<path d="M3 12h18"/><path d="M3 9h18M3 15h18" opacity=".3"/>',
-  glitch:'<path d="M4 7h10M8 12h12M4 17h9"/><path d="M17 4.5v4M6.5 14.5v4"/>',
-  stripes:'<path d="M3 21L21 3M3 14L14 3M10 21L21 10"/>',
-  dust:'<path d="M4 12h6"/><path d="M13 9h1M16 12h1M13 15h1M19 9h1M19 15h1M21 12h.5"/>',
   stamp:'<path d="M3.5 9.5l16-3 1 7.5-16 3z"/><path d="M8 12.5l8-1.5"/>',
-  cops:'<path d="M7 18v-5a5 5 0 0 1 10 0v5zM5 18h14M9.5 13.5h1M13.5 13.5h1"/>',
-  shut:'<path d="M12 3L2 21h20z"/><path d="M12 10v5M12 17.5v1"/>',
+  slash:'<path d="M3 18L21 6"/><path d="M3 12.5l7-4.5M14 19l7-4.5"/>',
+  siren:'<path d="M7 18v-5a5 5 0 0 1 10 0v5zM5 18h14M12 3v2M4.5 7.5l1.5 1M19.5 7.5l-1.5 1"/>',
+  toast:'<rect x="4" y="4" width="16" height="7"/><path d="M4 15h16M4 19h10"/>',
+  quiet:'<rect x="3" y="9" width="9" height="6"/><path d="M15 12h6"/>',
+  big:'<path d="M6 7l3-2v14M14 7l3-2v14"/>',
+  ladder:'<path d="M6 19l6-4 6 4M6 13.5l6-4 6 4M6 8l6-4 6 4"/>',
+  neonb:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 14V10l4 4V10M14 10h3M14 12h2M14 14h3"/>',skull:'<path d="M12 3C7 3 4 6.5 4 11c0 2.6 1.3 4.6 3 5.6V20h10v-3.4c1.7-1 3-3 3-5.6 0-4.5-3-8-8-8z"/><path d="M9 11.5h.01M15 11.5h.01M10 20v-2M14 20v-2"/>',
+  cops:'<path d="M8 18v-5.5a4 4 0 0 1 8 0V18"/><path d="M5 18h14v3H5zM12 2.5v2.5M4.6 5.6l1.8 1.8M19.4 5.6l-1.8 1.8M2.5 12H5M19 12h2.5"/>',
   cine:'<rect x="3" y="4" width="18" height="16"/><path d="M3 8.5h18M3 15.5h18"/>',
-  flag:'<path d="M5 21V4h14v9H5"/><path d="M9.7 4v9M14.3 4v9M5 8.5h14"/>',
-  neonb:'<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 14V10l4 4V10M14 10h3M14 12h2M14 14h3"/>',
-  skull:'<path d="M12 3C7 3 4 6.5 4 11c0 2.6 1.3 4.6 3 5.6V20h10v-3.4c1.7-1 3-3 3-5.6 0-4.5-3-8-8-8z"/><path d="M9 11.5h.01M15 11.5h.01M10 20v-2M14 20v-2"/>'};
+  shut:'<path d="M3 21L21 3M3 14L14 3M10 21L21 10"/>',
+  wanted:'<rect x="5" y="3" width="14" height="18"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>'};
 /* ефекти виконання квесту: ck — квадратик, rw — рядок; vb — вібрація. Класика й Форсаж — ті, що вже були в апці */
 const ROWFX=[{k:'sweep',n:['Класика','Classic'],ck:'sparks',rw:'sweep',vb:[12]},{k:'boost',n:['Форсаж','Boost'],ck:'sparks',rw:'boost',vb:[10,30,25]},
   {k:'nitro',n:['Нітро-слід','Nitro trail'],ck:'sparks',rw:'nitro',vb:[6,14,6,14,6,14,28]},{k:'neon',n:['Неон','Neon'],ck:'flash',rw:'neon',vb:[4,50,4,40,4,30,14]},
   {k:'glitch',n:['Глітч','Glitch'],ck:'slam',rw:'glitch',vb:[5,12,5,12,5,12,5,40,20]},{k:'stripes',n:['Смуги','Stripes'],ck:'none',rw:'stripes',vb:[14,90,10,110,6,130,3]},
-  {k:'dust',n:['Пил','Dust'],ck:'sparks',rw:'dust',vb:[3,25,3,25,3,25,3,25,3,25,3]},{k:'stamp',n:['Штамп DONE','DONE stamp'],ck:'slam',rw:'stamp',vb:[1,190,30]}];
+  {k:'dust',n:['Пил Таноса','Thanos dust'],ck:'sparks',rw:'dust',vb:[3,25,3,25,3,25,3,25,3,25,3]},{k:'stamp',n:['Штамп DONE','DONE stamp'],ck:'slam',rw:'stamp',vb:[1,190,30]}];
 const GPOOL={n1:ROWFX,n2:ROWFX,
-  boss:[{k:'cops',n:['Мигалки','Sirens']},{k:'shut',n:['Небезпека','Danger']},{k:'cine',n:['Кіно-смуги','Cinema bars']},{k:'flag',n:['Фініш','Finish']},{k:'glitch',n:['Глітч','Glitch']},{k:'neonb',n:['Неон','Neon']},{k:'skull',n:['Череп','Skull']}],
+  boss:[{k:'cops',n:['Мигалки','Sirens']},{k:'shut',n:['Небезпека','Danger']},{k:'cine',n:['Кіноплівка','Film strip']},{k:'flag',n:['Фініш','Finish']},{k:'glitch',n:['Глітч','Glitch']},{k:'neonb',n:['Неон','Neon']},{k:'skull',n:['Череп','Skull']}],
   pro:[{k:'mw',n:['Most Wanted','Most Wanted'],a:'#ffb02e',b:'#000',i:'#ffe2a8',c:'#2ee6ff',nn:'#2ee6ff'},{k:'carbon',n:['Карбон','Carbon'],a:'#e8eef5',b:'#0d1014',i:'#dfe6ee',c:'#6fa8ff',nn:'#7fb8ff'},
-    {k:'vice',n:['Неон Vice','Vice Neon'],a:'#ff6ad5',b:'#12060f',i:'#ffd9f3',c:'#2ee6ff',nn:'#b46bff'},{k:'police',n:['Погоня','Pursuit'],a:'#ff4b5c',b:'#080a16',i:'#ffe0e3',c:'#3d6bff',nn:'#ffd23f'},
-    {k:'toxic',n:['Токсик','Toxic'],a:'#b6ff3b',b:'#060a02',i:'#eaffd0',c:'#ffe14a',nn:'#ff4fd8'}]};
+    {k:'vice',n:['Неон Vice','Vice Neon'],a:'#ff6ad5',b:'#12060f',i:'#ffd9f3',c:'#2ee6ff',nn:'#b46bff'},{k:'police',n:['Hot Pursuit','Hot Pursuit'],a:'#ff4b5c',b:'#080a16',i:'#ffe0e3',c:'#3d6bff',nn:'#ffd23f'},
+    {k:'toxic',n:['Токсік','Toxic'],a:'#b6ff3b',b:'#060a02',i:'#eaffd0',c:'#ffe14a',nn:'#ff4fd8'}]};
 const GCATS=[{k:'n1',n:['Звичайний квест','Normal quest']},{k:'n2',n:['Складний квест','Hard quest']},{k:'boss',n:['Бос','Boss']},{k:'pro',n:['Теми','Themes'],pro:1}];
 const BOSSV={cops:'1',shut:'2',cine:'3',flag:'f',glitch:'g',neonb:'n',skull:'s'};
 /* рубежі, за які дають жетон; яка нагорода за що — ще не остаточно, міняти лише тут */
@@ -3379,7 +3397,7 @@ function gMarkers(){
     </div>
     <div class="info" id="gInfo"></div>
     <div class="act"><button class="btn" id="gUse"><span></span></button></div>
-    <p class="gnote">${LG('Жетон дають за кожен новий рубіж рівня чи нітро-серії. Використай його, і випаде випадкова деталь, якої в тебе ще немає. Повторів не буває.','You get a token for every new level or nitro streak milestone. Use it to get a random part you don’t have yet. No duplicates.')}</p>`;
+    <p class="gnote">${LG('Жетон дають за нові рівні та нітро-серії. Використай його, і випаде деталь, якої в тебе ще немає.','You get tokens for new levels and nitro streaks. Use one to get a part you don’t have yet.')}</p>`;
   $('gRow').onclick=e=>{if(gBusy)return;const b=e.target.closest('[data-c]');if(!b)return;const i=+b.dataset.c;
     if(i===GST.foc&&!gClaim){gUse();return}
     if(gClaim){gClaim=null;GST.foc=i;gMarkers();return}
@@ -3394,8 +3412,8 @@ function gInfo(fade){
   else if(!c){h=LG('Жетонів немає','No tokens');p=LG('Нові з’являться з рівнем і нітро-серією.','New ones come with levels and nitro streaks.')}
   else if(c.st==='cl'){h=gN(gClaim.p);p=(gClaim.sl==='n1'?LG('Нова деталь · ефект виконання квесту.','New part · quest completion effect.'):LG('Нова деталь · анімація боса.','New part · boss animation.'))+' '+LG('Вона вже в Гаражі.','It’s already in your Garage.')}
   else if(c.st==='q'){h=LG('Бонусний жетон','Bonus token');p=LG(`Отримано за рубіж «${mName(c.m)}». Використай, і випаде випадкова деталь: ефект виконання квесту або анімація боса.`,`Earned for “${mName(c.m)}”. Use it to get a random part: a quest completion effect or a boss animation.`)+(gLeft().length?'':' '+LG('Колекцію вже зібрано, тож жетон почекає нових деталей.','You have the whole collection, so the token will wait for new parts.'))}
-  else{const m=c.m,cur=m.lv?L:B,tot=m.lv||m.st;h=mName(m);p=m.lv?LG(`Жетон відкриється на ${m.lv} рівні. Зараз ${L}.`,`The token unlocks at level ${m.lv}. You’re at ${L}.`):LG(`Жетон відкриється після нітро-серії ${m.st} днів поспіль. Рекорд зараз ${B}.`,`The token unlocks after a ${m.st}-day nitro streak. Your best is ${B}.`);
-    extra=`<div class="prog"><i style="width:${Math.min(100,cur/tot*100)}%"></i></div>`}
+  else{const m=c.m,cur=m.lv?L:B,tot=m.lv||m.st;h=mName(m);p=m.lv?LG(`Жетон відкриється на ${m.lv} рівні. Зараз ${L}.`,`The token unlocks at level ${m.lv}. You’re at ${L}.`):LG(`Жетон відкриється після нітро ${m.st} днів поспіль. Рекорд зараз ${B}.`,`The token unlocks after ${m.st} days of nitro in a row. Your best is ${B}.`);
+    const on=Math.max(0,Math.min(10,Math.floor(cur/tot*10)));extra=`<div class="lseg gseg" role="img" aria-label="${cur}/${tot}">${'<i class="on"></i>'.repeat(on)+'<i></i>'.repeat(10-on)}</div>`}
   const set=()=>{el.innerHTML=`<h3>${esc(h)}</h3><p>${esc(p)}</p>${extra}`};
   if(fade){el.querySelectorAll('h3,p').forEach(x=>x.classList.add('fade'));setTimeout(set,120)}else set();
   const can=c&&c.st==='q'&&gLeft().length;
@@ -3462,6 +3480,34 @@ function cosNews(){
   showSnack(LG(nw.length>1?`${nw.length} нові жетони в Гаражі`:'Новий жетон у Гаражі',nw.length>1?`${nw.length} new tokens in your Garage`:'New token in your Garage'));buzz([20,40,20]);
 }
 setTimeout(()=>{if(!lsJ('qw-gar-seen',null))lsJset('qw-gar-seen',gUnused().map(m=>m.id))},0);
+
+/* ---- «Ультра»: тестовий режим (7 тапів по рядку Build у профілі) — рівень, рекорд серії, жетони й деталі Гаража ---- */
+const ultraOn=()=>lsGet('qw-ultra')==='1';
+let ultTaps=0,ultT=0;
+$('appVer').addEventListener('click',()=>{clearTimeout(ultT);ultT=setTimeout(()=>ultTaps=0,1500);if(++ultTaps<7)return;ultTaps=0;
+  if(ultraOn())localStorage.removeItem('qw-ultra');else lsSet('qw-ultra','1');buzz([20,40,20]);showSnack(ultraOn()?'Ультра увімкнено':'Ультра вимкнено');renderUltra()});
+const xpAtLv=l=>{let x=0;for(let i=1;i<l;i++)x+=need(i);return x};
+function bestRun(){const ks=new Set(S.days);let best=null;
+  ks.forEach(k=>{const [y,m,d]=k.split('-').map(Number);if(ks.has(dkey(new Date(y,m-1,d-1))))return;let n=0;const c=new Date(y,m-1,d);while(ks.has(dkey(c))){n++;c.setDate(c.getDate()+1)}if(!best||n>best.n)best={y,m,d,n}});return best}
+function ultra(a){
+  const L=lv(S.xp).l;
+  if(a==='l+')S.xp=xpAtLv(L+1);else if(a==='l-')S.xp=xpAtLv(Math.max(1,L-1));
+  else if(a==='s+'){const r=bestRun();const d=r?new Date(r.y,r.m-1,r.d-1):new Date(new Date().setDate(new Date().getDate()-1));S.days=[...S.days,dkey(d)]}
+  else if(a==='s-'){const r=bestRun();if(r){const k=dkey(new Date(r.y,r.m-1,r.d));S.days=S.days.filter(x=>x!==k)}}
+  else if(a==='t0'){G().used=[];gClaim=null}
+  else if(a==='all'){const g=G();g.own.n1=ROWFX.map(q=>q.k);g.own.boss=GPOOL.boss.map(q=>q.k)}
+  else if(a==='g0'){delete S.gar;gClaim=null;lsJset('qw-gar-seen',[])}
+  else if(a==='off'){localStorage.removeItem('qw-ultra');renderUltra();return}
+  save();hud();renderProfile();buzz(8);
+}
+function renderUltra(){
+  const b=$('ultBox');if(!b)return;if(!ultraOn()){b.innerHTML='';return}
+  const row=(t,v,m,p)=>`<div class="srow"><span class="sl">${t}</span><span class="uc"><button class="ub" data-u="${m}" aria-label="−">−</button><span class="uv">${v}</span><button class="ub" data-u="${p}" aria-label="+">+</button></span></div>`;
+  const act=(t,u,w)=>`<div class="srow"><span class="sl">${t}</span><span class="uc"><button class="ub${w?' w':''}" data-u="${u}">${w||'OK'}</button></span></div>`;
+  b.innerHTML=`<div class="sec">Ультра <span class="uk">· тест</span></div><div class="setg ult">${row(LG('Рівень','Level'),lv(S.xp).l,'l-','l+')}${row(LG('Рекорд серії, днів','Best streak, days'),bestStreak(),'s-','s+')}
+    ${act(LG(`Жетони: ${gUnused().length} з ${GMILES.filter(gGot).length} · повернути всі`,`Tokens: ${gUnused().length} of ${GMILES.filter(gGot).length} · give back all`),'t0')}${act(LG('Гараж: відкрити всі деталі','Garage: unlock all parts'),'all')}${act(LG('Гараж: скинути все','Garage: reset all'),'g0')}${act(LG('Вимкнути ультра','Turn ultra off'),'off',LG('Вимкнути','Off'))}</div>`;
+  b.onclick=e=>{const u=e.target.closest('[data-u]');if(u)ultra(u.dataset.u)};
+}
 
 function finale(v){
   if($('fin'))return;coachOff();hideSign();hideBoss();$('lvup').classList.remove('show');
