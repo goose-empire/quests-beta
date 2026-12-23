@@ -1,5 +1,5 @@
 // Офлайн-кеш застосунку. Зміни VERSION при кожному оновленні файлів.
-const VERSION = 'quests-v74';
+const VERSION = 'quests-v76';
 const CORE = ['./', './index_beta.html', './manifest.webmanifest', './sync_beta.js', './firebase-config.js'];
 // іконки — за можливості: якщо якоїсь бракує на сервері, оновлення все одно встановиться
 const EXTRA = ['./icons/icon-192-v3.png', './icons/icon-512-v3.png', './icons/maskable-512-v3.png', './icons/apple-touch-icon-v3.png', './icons/favicon-32-v3.png'];

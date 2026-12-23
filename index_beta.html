@@ -57,18 +57,18 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .land .lico{width:clamp(52px,8vh,76px);height:clamp(52px,8vh,76px);border-radius:22.4%;display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 42%,#ff6a1f22,#0000 70%),#000;box-shadow:0 0 0 2px #2a2016,0 18px 40px #000c,0 0 60px #ff6a1f33;animation:lpop .6s cubic-bezier(.2,.9,.3,1.3) both}
 .land .lico svg{width:66%;height:66%;filter:drop-shadow(0 0 3px #ff6a1faa)}
 .land .lico path{animation:lrung 2.4s ease-in-out infinite}.land .lico path:nth-child(2){animation-delay:.15s}.land .lico path:nth-child(3){animation-delay:.3s}
-.land .wm{margin:0;font:800 clamp(44px,min(17vw,8.5vh),96px)/.98 var(--mono);font-stretch:75%;letter-spacing:-1px;transform:skewX(-9deg);transform-origin:left bottom;text-transform:uppercase}
+.land .wm{margin:0;font:800 clamp(36px,min(13vw,7vh),78px)/.98 var(--mono);font-stretch:75%;letter-spacing:-1px;transform:skewX(-9deg);transform-origin:left bottom;text-transform:uppercase}
 .land .wm span{display:block;width:max-content;background:linear-gradient(180deg,#fff 0%,#fff1c2 44%,#c9a25a 48%,#ffd23f 52%,#ff8c1a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(4px 4px 0 #ff4b2b) drop-shadow(6px 6px 0 #000) drop-shadow(0 0 22px #ff6a1f66);animation:lin .7s cubic-bezier(.2,.9,.3,1) both}
 .land .wm span+span{animation-delay:.08s}
-.land .sl{margin-top:clamp(12px,2.4vh,22px);font-weight:800;font-size:clamp(17px,4.6vw,24px);line-height:1.4;color:#ffd27a;text-shadow:2px 2px 0 #000;animation:lin .7s .16s both}
-.land .sub{margin-top:10px;font-size:14px;line-height:1.6;color:#a58a58;max-width:46ch;animation:lin .7s .24s both}
+.land .sl{margin-top:clamp(12px,2.4vh,22px);font-weight:800;font-size:clamp(15px,4vw,19px);line-height:1.4;color:#ffd27a;text-shadow:2px 2px 0 #000;animation:lin .7s .16s both}
+.land .sub{margin-top:8px;font-size:12px;line-height:1.6;color:#a58a58;max-width:46ch;animation:lin .7s .24s both}
 .land .demo2{animation:lin .7s .3s both;max-width:520px;width:100%}
-.land .dh{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--dlg);border:2px solid #55553f;box-shadow:0 0 0 2px #0a0a08}
-.land .dh i{flex:none;width:40px;height:40px;border:3px solid #f2efe6;display:grid;place-items:center;background:#0a0a08}.land .dh i svg{width:22px;height:22px}
-.land .dh b{flex:1;font-weight:800;font-size:15px;font-stretch:75%;color:#f2efe6;text-shadow:2px 2px 0 #000;text-transform:uppercase}
-.land .dh em{font-style:normal;font-weight:800;font-size:20px;color:#f2efe6}
-.land .dbar{display:flex;gap:3px;margin:8px 2px 2px}.land .dbar i{flex:1;height:5px;background:#2a1e0b;transform:skewX(-20deg);transition:background .3s,box-shadow .3s}.land .dbar i.on{background:var(--a);box-shadow:0 0 8px var(--a)}
-.land .dit{position:relative;display:flex;align-items:center;gap:14px;padding:clamp(8px,1.3vh,12px) 14px;font-size:15px;transition:color .3s}
+.land .dh{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px 10px 14px;background:var(--dlg);border:2px solid #55553f}
+.land .dh i{flex:none;width:32px;height:40px;margin-right:4px;display:grid;place-items:center;filter:drop-shadow(2px 2px 0 #000)}.land .dh i svg{width:26px;height:26px}
+.land .dh b{flex:1;font-weight:800;font-size:15px;line-height:1.2;font-stretch:75%;color:#f2efe6;text-shadow:2px 2px 0 #000;text-transform:uppercase}
+.land .dh em{font-style:normal;font-weight:800;font-size:17px;color:#f2efe6;text-shadow:2px 2px 0 #000}
+.land .dbar{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;height:7px;margin:8px 2px 4px}.land .dbar i{background:#2a1e0b;transform:skewX(-20deg);transition:background .3s,box-shadow .3s}.land .dbar i.on{background:var(--a);box-shadow:0 0 6px #ffb02e88}
+.land .dit{position:relative;display:flex;align-items:center;gap:14px;padding:clamp(8px,1.3vh,12px) 14px;font-size:14px;line-height:22px;transition:color .3s}
 .land .dit .cb{flex:none;width:22px;height:22px;border:3px solid var(--a);box-shadow:0 0 6px #ffb02e55;display:grid;place-items:center;transition:background .25s,border-color .25s}
 .land .dit .cb svg{width:15px;height:15px;opacity:0;transform:scale(.3);transition:.25s cubic-bezier(.2,.9,.3,1.4)}
 .land .dit span{flex:1}
@@ -78,13 +78,13 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .land .dit.on{background:linear-gradient(90deg,#2b1c06,#120c03)}
 .land .dit.dn{color:#6b5a3a;text-decoration:line-through}
 .land .dit.dn .cb{background:#c98425;border-color:#c98425;box-shadow:none}.land .dit.dn .cb svg{opacity:1;transform:none;stroke-dashoffset:0}
-.land .xpf{position:absolute;right:14px;font-weight:800;font-size:18px;color:var(--a);text-shadow:0 0 10px #ffb02e,2px 2px 0 #000;animation:xpf 1.2s ease-out forwards;pointer-events:none}
-.land .stamp{position:absolute;left:50%;top:50%;font:900 40px/1 var(--mono);font-stretch:75%;color:var(--a);border:4px solid var(--a);padding:4px 14px;transform:translate(-50%,-50%) rotate(-10deg);text-shadow:0 0 14px #ffb02e;box-shadow:0 0 18px #ffb02e66,inset 0 0 18px #ffb02e44;animation:stmp .35s cubic-bezier(.2,.9,.3,1.4) both;background:#000b}
+.land .xpf{position:absolute;right:14px;font-weight:800;font-size:15px;color:var(--a);text-shadow:0 0 10px #ffb02e,2px 2px 0 #000;animation:xpf 1.2s ease-out forwards;pointer-events:none}
+.land .stamp{position:absolute;left:50%;top:50%;font:900 32px/1 var(--mono);font-stretch:75%;color:var(--a);border:4px solid var(--a);padding:4px 14px;transform:translate(-50%,-50%) rotate(-10deg);text-shadow:0 0 14px #ffb02e;box-shadow:0 0 18px #ffb02e66,inset 0 0 18px #ffb02e44;animation:stmp .35s cubic-bezier(.2,.9,.3,1.4) both;background:#000b}
 .land .dl2{position:relative}
 .land .lcta{position:sticky;bottom:0;padding:16px 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#000 30%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:lin .7s .4s both}
-.land .go{width:100%;max-width:520px;min-height:58px;background:var(--a);color:#120c03;font:800 18px/1 var(--mono);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 0 24px #ffb02e66;position:relative;overflow:hidden}
+.land .go{width:100%;max-width:520px;min-height:52px;background:var(--a);color:#120c03;font:800 15px/1 var(--mono);text-transform:uppercase;letter-spacing:.03em;box-shadow:0 0 24px #ffb02e66;position:relative;overflow:hidden}
 .land .go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 30%,#fff8 50%,#0000 70%);transform:translateX(-100%);animation:shine 3s 1.4s ease-in-out infinite}
-.land .clean{min-height:44px;padding:0 10px;color:#a58a58;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.land .clean{min-height:44px;padding:0 10px;color:#a58a58;font-weight:600;font-size:12px;text-decoration:underline;text-underline-offset:3px}
 .land.out{animation:lout .45s cubic-bezier(.6,0,.8,.4) forwards;pointer-events:none}
 @keyframes lin{from{opacity:0;transform:translateY(16px)}}
 .land .wm span{animation-name:lin2}@keyframes lin2{from{opacity:0;transform:translateX(-40px)}}
@@ -292,7 +292,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .fx2.out{animation:fdis .28s ease-in forwards}.fx2.out::after{display:none}.fx2.out .fw>*{animation:none}
 .fx2 .fl.flash{animation:fflash .35s ease-out}
 .fx2 .qn{margin:0;font-weight:400;font-size:clamp(14px,4vw,17px);color:#ffd27a;text-shadow:2px 2px 0 #000;max-width:30ch;overflow-wrap:anywhere;animation:fcut .16s .4s cubic-bezier(.2,.9,.1,1) both}
-.fx2 .qn span{--sc:var(--a);padding:0 4px;background:linear-gradient(var(--sc),var(--sc)) no-repeat 0 56%/0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:fstrike .22s .58s cubic-bezier(.2,.9,.1,1) forwards}
+.fx2 .qn{position:relative}.fx2 .qn>span{padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.fx2 .qn .qstk{position:absolute;inset:0;padding:inherit;color:transparent;text-shadow:none;font-style:normal;pointer-events:none}
+.fx2 .qn .qstk span{--sc:var(--a);padding:0 4px;background:linear-gradient(var(--sc),var(--sc)) no-repeat 0 56%/0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:fstrike .22s .58s cubic-bezier(.2,.9,.1,1) forwards}
 @keyframes fstrike{to{background-size:100% 3px}}
 .fx2 .bx2{position:relative;display:block;font:800 clamp(52px,15vw,88px)/1 var(--mono);font-stretch:75%;color:var(--a);text-shadow:0 0 18px var(--a2),0 0 40px var(--hot),3px 3px 0 #000;font-variant-numeric:tabular-nums;white-space:nowrap;animation:fslam .2s .5s cubic-bezier(.7,0,1,.6) both}
 .fx2 .bx2.ec::after,.fx2 .ec::after{content:attr(data-e);position:absolute;inset:0;color:inherit;text-shadow:none;animation:fecho .55s ease-out both;pointer-events:none}
@@ -306,7 +307,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .fx2.b2 .wm{animation:none}
 .fx2.b2 .wm span{background:none;filter:drop-shadow(4px 4px 0 #ff4b2b) drop-shadow(6px 6px 0 #000) drop-shadow(0 0 20px #ff6a1f66)}
 .fx2.b2 .wm span>i{display:inline-block;font-style:normal;background:linear-gradient(180deg,#fff 0%,#fff1c2 44%,#c9a25a 48%,#ffd23f 52%,#ff8c1a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:flet .12s calc(.55s + var(--n)*.04s) cubic-bezier(.7,0,1,.6) both}
-.fx2.b2 .band{animation-delay:.5s}.fx2.b2 .qn{animation-delay:1s}.fx2.b2 .qn span{animation-delay:1.15s}.fx2.b2 .bx2{animation-delay:1s}
+.fx2.b2 .band{animation-delay:.5s}.fx2.b2 .qn{animation-delay:1s}.fx2.b2 .qn .qstk span{animation-delay:1.15s}.fx2.b2 .bx2{animation-delay:1s}
 /* B3 — кінокадр: чорні смуги зверху й знизу, все в одній штрихованій смузі */
 .fx2.b3{background:none}
 .fx2 .lb{position:fixed;left:0;right:0;height:calc(50% - min(17vh,120px));background:#000;animation:flb .16s cubic-bezier(.2,.9,.1,1) both}
@@ -319,7 +320,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .fx2 .sc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;text-align:left}
 .fx2 .sc small{font-weight:800;font-size:12px;letter-spacing:.22em;color:#c9a25a;text-transform:uppercase;animation:fcut .14s .3s cubic-bezier(.2,.9,.1,1) both}
 .fx2.b3 .bx2{font-size:clamp(44px,12vw,72px);animation-delay:.36s;transform-origin:left center}
-.fx2.b3 .qn{text-align:left;font-size:14px;animation-delay:.5s}.fx2.b3 .qn span{animation-delay:.64s}
+.fx2.b3 .qn{text-align:left;font-size:14px;animation-delay:.5s}.fx2.b3 .qn .qstk span{animation-delay:.64s}
 .fx2.b3.out .lb.t{animation:flb2 .2s ease-in forwards;--y:-100%}.fx2.b3.out .lb.b{animation:flb2 .2s ease-in forwards;--y:100%}
 @keyframes flb2{to{transform:translateY(var(--y))}}
 /* L1 — плашка зверху: зріз, цифра б'є штампом, дужки фокусу */
@@ -764,7 +765,7 @@ body.garbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:n
 .fx2.bf .wm{animation-delay:.6s;transform:skewX(-14deg)}
 .fx2.bf .wm span{background:none;color:#f2efe6;filter:drop-shadow(3px 3px 0 #0a0a08) drop-shadow(5px 5px 0 #f2efe655)}
 .fx2.bf .kk{animation-delay:.55s;color:#f2efe6}
-.fx2.bf .qn span{--sc:#f2efe6}
+.fx2.bf .qn .qstk span{--sc:#f2efe6}
 .fx2.bf .bx2{color:#f2efe6;text-shadow:0 0 18px #fff8,3px 3px 0 #000;animation-delay:.75s}
 .fx2 .flag8{position:fixed;left:50%;bottom:4vh;width:clamp(4px,.8vw,7px);height:min(30vh,230px);background:linear-gradient(#f2efe6,#6b6658);transform-origin:50% 100%;z-index:1;pointer-events:none;animation:fon .01s .2s both}
 .fx2 .flag8 i{position:absolute;left:100%;top:0;width:clamp(90px,24vw,180px);height:clamp(60px,16vw,120px);background:repeating-conic-gradient(#f2efe6 0 25%,#0a0a08 0 50%) 0 0/clamp(15px,4vw,30px) clamp(15px,4vw,30px);box-shadow:0 0 0 2px #0a0a08,0 0 30px #0008;transform-origin:0 50%;transition:transform .08s linear}
@@ -784,7 +785,7 @@ body.garbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:n
 @keyframes gch2{0%{transform:translateX(14px);clip-path:inset(50% 0 0 0);opacity:.9}25%{transform:translateX(-6px);clip-path:inset(0 0 60% 0)}50%{transform:translateX(5px);clip-path:inset(45% 0 15% 0)}75%{transform:translateX(-3px);clip-path:inset(15% 0 50% 0)}100%{transform:translateX(2px);clip-path:inset(0 0 0 0);opacity:.55}}
 .fx2.bg .kk{color:#39ff6a;animation:gsig2 .9s .05s both}
 .fx2.bg .bx2{font-size:clamp(30px,8.5vw,46px);color:#f2efe6;text-shadow:-2px 0 #c6ff3a,2px 0 #39ff6a;animation:gsig2 .8s .5s both}
-.fx2.bg .qn span{--sc:#c6ff3a}
+.fx2.bg .qn .qstk span{--sc:#c6ff3a}
 /* НЕОН: вивіска засвічується, рамка мерехтить */
 .fx2.bn{--mn:#2ee6ff;background:radial-gradient(60% 45% at 50% 48%,#04161acc,#000e)}
 .fx2.bn .nfr{position:absolute;inset:-22px -18px;border:3px solid var(--mn);border-radius:16px;box-shadow:0 0 12px var(--mn),inset 0 0 12px var(--mn),0 0 44px color-mix(in srgb,var(--mn) 50%,#0000);animation:nflk 1s .15s steps(1) both}
@@ -797,7 +798,7 @@ body.garbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:n
 @keyframes nflk{0%{opacity:0}10%{opacity:1}18%{opacity:.2}30%{opacity:1}38%{opacity:.4}46%,100%{opacity:1}}
 .fx2.bn .kk{color:var(--mn);text-shadow:0 0 8px var(--mn);animation:nflk .8s .1s steps(1) both}
 .fx2.bn .bx2{font-size:clamp(30px,8.5vw,46px);color:color-mix(in srgb,var(--mn) 30%,#fff);text-shadow:0 0 10px var(--mn),0 0 30px var(--mn);animation:nflk .7s 1.1s steps(1) both}
-.fx2.bn .qn{color:#cfeff3}.fx2.bn .qn span{--sc:var(--mn)}
+.fx2.bn .qn{color:#cfeff3}.fx2.bn .qn .qstk span{--sc:var(--mn)}
 /* ЧЕРЕП: череп падає штампом, тріщини, червоні очі, напис під ним */
 .fx2.bs{background:var(--scan),radial-gradient(55% 40% at 50% 40%,#3a0606cc,#0c0101e6 70%,#000)}
 .fx2.bs .sk{width:clamp(110px,30vw,190px);height:clamp(120px,33vw,209px);filter:drop-shadow(6px 6px 0 #000) drop-shadow(0 0 24px #ff2a2a44);animation:skin .32s .05s cubic-bezier(.7,0,1,.6) both}
@@ -815,11 +816,11 @@ body.garbg::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:n
 @keyframes fslamS{0%{opacity:0}1%{opacity:.4;transform:scale(2.3);filter:brightness(2.2) blur(2px)}100%{opacity:1;transform:none;filter:none}}
 .fx2.bs .wm span{background:none;color:#f2efe6;filter:drop-shadow(3px 3px 0 #b3001b) drop-shadow(5px 5px 0 #000)}
 .fx2.bs .bx2{color:#ff4a4a;text-shadow:0 0 18px #ff2a2a,3px 3px 0 #000;animation-delay:.75s}
-.fx2.bs .qn span{--sc:#ff2a2a}
+.fx2.bs .qn .qstk span{--sc:#ff2a2a}
 .fx2.shk{animation:fshk .35s .37s}
 @keyframes fshk{20%{transform:translate(-8px,5px)}40%{transform:translate(7px,-6px)}60%{transform:translate(-5px,3px)}80%{transform:translate(3px,-2px)}}
 
-.fx2.b2 .qn{animation-delay:.75s}.fx2.b2 .qn span{animation-delay:.9s}
+.fx2.b2 .qn{animation-delay:.75s}.fx2.b2 .qn .qstk span{animation-delay:.9s}
 
 </style>
 </head>
@@ -1029,9 +1030,38 @@ button.srow:hover,button.srow:focus-visible{border-left-color:var(--a);outline:n
   <span class="seg" id="seg"><i></i></span>
   <span class="xpn" id="xpTxt">0<s>/120</s></span>
   <span class="nos off" id="nos" data-ta="streak" aria-label="Серія"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><defs><clipPath id="nosClip"><rect x="8.5" y="6.5" width="7" height="14" rx="2.6"/></clipPath></defs><rect class="liq" clip-path="url(#nosClip)" x="7.5" y="5.5" width="9" height="16"/><path d="M10 2.5h4M12 2.5v3"/><rect x="7.5" y="5.5" width="9" height="16" rx="3.5"/><path d="M12.8 9.5l-2.3 4h3l-2.3 4" stroke-width="1.8"/></svg><span class="num" id="nosNum"><b id="streak">0</b></span></span>
+  <span class="htk" id="htk" hidden><i></i><b id="htkN">0</b></span>
   <span class="hav out" id="hav" aria-hidden="true"></span>
 </header>
 
+<style>
+/* «Новий жетон»: плашка вгорі (як новий рівень), ромб-жетон перевертається, кнопка в Гараж */
+.fx2.tk{background:none;pointer-events:none;place-items:start center}
+.tkt{position:relative;pointer-events:auto;margin-top:calc(env(safe-area-inset-top) + 12px);width:min(92vw,420px);padding:14px 14px 14px 16px;display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;align-items:center;text-align:left;background:#000;border:2px solid #55553f;box-shadow:0 18px 40px #000c;animation:fcut .16s cubic-bezier(.2,.9,.1,1) both}
+.tkt .band{position:absolute;inset:0;z-index:0;width:auto;margin:0;border:0;animation:fband .2s .05s cubic-bezier(.2,.9,.1,1) both}
+.tkt>:is(small,b,span,button){position:relative;z-index:1}
+.tkt>i{position:absolute;width:14px;height:14px;border:0 solid var(--gold);filter:drop-shadow(0 0 4px var(--gold));animation:flock .18s .7s cubic-bezier(.2,.9,.1,1) both}
+.tkt>i:nth-of-type(1){left:-7px;top:-7px;border-width:3px 0 0 3px;--x:-10px;--y:-10px}
+.tkt>i:nth-of-type(2){right:-7px;top:-7px;border-width:3px 3px 0 0;--x:10px;--y:-10px}
+.tkt>i:nth-of-type(3){left:-7px;bottom:-7px;border-width:0 0 3px 3px;--x:-10px;--y:10px}
+.tkt>i:nth-of-type(4){right:-7px;bottom:-7px;border-width:0 3px 3px 0;--x:10px;--y:10px}
+.tkt .tdm{grid-row:1/span 3;width:56px;height:56px;display:grid;place-items:center;perspective:300px}
+.tkt .tdm i{position:absolute;inset:9px;transform:rotate(45deg);background:var(--gold);border:3px solid #000;box-shadow:0 0 0 2px var(--gold),0 0 22px var(--gold);animation:tkflip .5s .12s cubic-bezier(.2,.9,.3,1) both,gcp 1.6s 1s ease-in-out infinite}
+.tkt .tdm b{position:relative;font-weight:900;font-size:19px;color:#120c03;animation:fon .01s .5s both}
+.tkt small{grid-column:2;font-weight:800;font-size:11px;letter-spacing:.22em;color:#c9a25a;text-transform:uppercase;animation:fcut .14s .3s cubic-bezier(.2,.9,.1,1) both}
+.tkt .tkh{grid-column:2;font-weight:800;font-size:17px;font-stretch:75%;text-transform:uppercase;color:var(--gold);text-shadow:0 0 12px #ffd23f88,2px 2px 0 #000;animation:fslam .18s .45s cubic-bezier(.7,0,1,.6) both}
+.tkt .tkw{grid-column:2;font-size:12px;color:#d8cfb8;text-shadow:2px 2px 0 #000;animation:fcut .14s .6s cubic-bezier(.2,.9,.1,1) both}
+.tkt .tgo{grid-column:3;grid-row:1/span 3;min-height:44px;padding:0 12px;background:var(--gold);color:#120c03;font:800 12px/1 var(--mono);text-transform:uppercase;white-space:nowrap;box-shadow:0 0 14px #ffd23f66;animation:fcutR .16s .8s cubic-bezier(.2,.9,.1,1) both}
+.fx2.tk.out .tkt{animation:fdis .2s ease-in forwards}
+@keyframes tkflip{0%{transform:rotate(45deg) rotateY(0) scale(.2);opacity:0}25%{opacity:1}70%{transform:rotate(45deg) rotate3d(1,-1,0,540deg) scale(1.25)}100%{transform:rotate(45deg) scale(1)}}
+/* жетон у HUD */
+.htk{position:relative;flex:none;width:30px;height:30px;display:grid;place-items:center;cursor:pointer}
+.htk[hidden]{display:none}
+.htk i{position:absolute;inset:6px;transform:rotate(45deg);background:var(--gold);border:2px solid #000;box-shadow:0 0 0 2px var(--gold);animation:gcp 1.6s ease-in-out infinite}
+.htk b{position:relative;font-weight:900;font-size:12px;color:#120c03}
+.htk.pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.4)}
+@media (prefers-reduced-motion:reduce){.tkt .tdm i,.htk i{animation:none}}
+</style>
 <style>
 /* шапка екрана — як діалог у грі: темні діагоналі, оливково-сіра рамка, світлий заголовок */
 .head{position:relative;display:flex;align-items:center;gap:12px;margin:0 6px 12px;min-height:64px;padding:10px 8px 10px 14px;background:var(--dlg);border:2px solid #55553f;box-shadow:0 0 0 2px #0a0a08}
@@ -1672,7 +1702,7 @@ body.dragging,body.dragging *{-webkit-user-select:none;user-select:none;cursor:g
   <div class="bskip" data-t="tapCont">торкнись, щоб продовжити</div></div>
 <div class="lvup br" id="lvup"><div class="in"><b id="lvupT"></b><span id="lvupS"></span></div></div>
 
-<script>window.APPV='v74';
+<script>window.APPV='v76';
 {
 const XP={1:10,2:25,3:50};
 /* анти-фарм: повний XP до XPCAP за день, далі по XPOVER; повний бос лише BOSSDAY разів на день;
@@ -1773,7 +1803,7 @@ function hud(){
   $('lvl').textContent=l;$('seg').firstChild.style.width=(rest/n*100)+'%';
   $('xpTxt').innerHTML=rest+'<s>/'+n+'</s>';
   const lit=st>0&&S.days.includes(today());
-  $('streak').textContent=st;$('nos').classList.toggle('off',!lit);$('nos').title=T('streak')+': '+plural(st)+(st&&!lit?' · '+T('nitroWait'):'');
+  $('streak').textContent=st;$('nos').classList.toggle('off',!lit);htk();$('nos').title=T('streak')+': '+plural(st)+(st&&!lit?' · '+T('nitroWait'):'');
 }
 function ctx(){
   if($('ctx').dataset.co)return;
@@ -1982,7 +2012,7 @@ function goBack(){
 }
 const onNav=()=>{if(inviteFromHash())return;const h=location.hash.slice(1);if(h!==viewKey())route(h,'fromL')};
 addEventListener('popstate',onNav);addEventListener('hashchange',onNav);
-$('hud').onclick=e=>{if(e.target.closest('.phint .px')){e.stopPropagation();hideHint();return}hideHint();if(view!=='profile')openView('profile','fromR')};
+$('hud').onclick=e=>{if(e.target.closest('.phint .px')){e.stopPropagation();hideHint();return}if(e.target.closest('#htk')){hideHint();buzz(8);if(!(view==='garage'&&GV==='m'))openView('tokens','fromR');return}hideHint();if(view!=='profile')openView('profile','fromR')};
 // миттєвий відгук на дотик: клас ставимо одразу на pointerdown, не чекаючи :active
 {const hd=$('hud'),off=()=>hd.classList.remove('press');
  hd.addEventListener('pointerdown',e=>{if(view!=='profile'&&!e.target.closest('.phint .px,#nos'))hd.classList.add('press')});
@@ -3191,7 +3221,7 @@ const twoLines=t=>{const w=t.split(' ');return w.length>1?[w[0],w.slice(1).join(
 const RK3='<svg class="lad r3" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19l6-4 6 4" stroke="#ff5a1f"/><path d="M6 13.5l6-4 6 4" stroke="#ff5a1f"/><path d="M6 8l6-4 6 4" stroke="#ff5a1f"/></svg>';
 function bossFX(name,gx=XP[3],vv){
   const v=vv||BOSSV[G().eq.boss]||'1',ln=twoLines(T('bossWin')),wm=`<h2 class="wm">${ln.map(x=>`<span>${v==='2'?letters(x):esc(x)}</span>`).join('')}${v==='2'?'':`<div class="echo" aria-hidden="true">${ln.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`}</h2>`;
-  const qn=`<p class="qn"><span>${esc(name)}</span></p>`,xp='<b class="bx2">+0 XP</b>';
+  const qn=`<p class="qn"><span>${esc(name)}</span><i class="qstk" aria-hidden="true"><span>${esc(name)}</span></i></p>`,xp='<b class="bx2">+0 XP</b>';
   const html=v==='1'?`<div class="cops"></div><div class="st">${FXST()}</div><div class="fl flash"></div><div class="fw"><div class="wmw"><div class="band"></div>${wm}</div>${qn}${xp}</div>`
     :v==='2'?`<div class="hz"></div><div class="fw"><div class="mdw"><i class="ob tl"></i><i class="ob tr"></i><i class="ob bl"></i><i class="ob brc"></i><div class="mdl"><div class="mh"><svg class="mwarn" viewBox="0 0 24 24"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 17.5v1" class="ex"/></svg><b>${LG('Небезпека','Danger')}</b></div><div class="mbd"><div class="hplate"><b class="bhb">${LG('Бос','Boss')}</b><svg class="hck" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></svg></div>${qn}${xp}</div><div class="mft"><span class="mbtn"><i class="ib tl"></i><i class="ib tr"></i><i class="ib bl"></i><i class="ib brc"></i>${LG('Продовжити','Continue')}</span></div></div></div></div>`
     :v==='f'?`<div class="st">${FXST()}</div><div class="fw"><small class="kk">${T('bossWin')}</small><div class="wmw"><div class="chk"></div><h2 class="wm"><span>${LG('Фініш','Finish')}</span></h2></div>${qn}${xp}</div>`
@@ -3327,7 +3357,7 @@ function gTiles(){return GCATS.map((c,i)=>{const nw=c.k!=='pro'&&(G().nw[gNK(c.k
   return `<button class="gtile${i===GST.cat?' c':''}${nw?' nw':''}" data-t="${i}" aria-label="${gN(c)}${c.pro?' PRO':''}">${GARSVG(GIC[c.k])}${c.pro?'<span class="tpro">PRO</span>':''}<span class="k"><i></i><i></i><i></i><i></i></span><span class="bang">!</span></button>`}).join('')}
 const MOCKQ=()=>[[LG('Пробіжка 5 км','5 km run'),2],[LG('Здати квартальний звіт','Submit the quarterly report'),3],[LG('Купити продукти: молоко, хліб, яйця й щось до чаю','Buy groceries: milk, bread, eggs and something for tea'),1]];
 const RKSVG='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19l6-4 6 4"/><path d="M6 13.5l6-4 6 4"/><path d="M6 8l6-4 6 4"/></svg>';
-function renderGarage(){
+function renderGarage(){htk();
   const box=$('gar');if(!box)return;
   if(GV==='m'){gMarkers();return}
   box.innerHTML=`<div class="head"><div class="hico">${GARSVG(GIC.garage)}</div><div class="htitle">${LG('Гараж','Garage')}</div>${gStack()}</div>
@@ -3489,7 +3519,7 @@ function questFX(li,cb,rk){
   return life;
 }
 /* профіль: картка-вхід у Гараж */
-function renderGar(){
+function renderGar(){htk();
   const n=gUnused().length,g=G(),own=g.own.n1.length+g.own.boss.length,tot=ROWFX.length+GPOOL.boss.length,on=Math.max(0,Math.min(10,Math.floor(own/tot*10)));
   $('garBox').innerHTML=`<button class="gcA" id="garOpen" aria-label="${LG('Гараж','Garage')}: ${own}/${tot}${n?', '+n+' '+plM(n):''}"><span class="top"><span class="gi">${GARSVG(GIC.garage)}</span><span class="tt"><b>${LG('Гараж','Garage')}</b><small>${LG('Ефекти виконання квестів і анімації босів','Quest completion effects and boss animations')}</small></span><svg class="ic chv" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
     <span class="ft"><span class="cl"><span class="cn2"><b>${own}</b><em>/${tot}</em></span><small>${LG('деталей зібрано','parts collected')}</small></span><span class="tk${n?'':' z'}"><span class="td"><i></i><b>${n}</b></span><span class="tl">${plM(n)}</span></span></span>
@@ -3499,8 +3529,19 @@ function renderGar(){
 /* новий рубіж: тост «Новий жетон у Гаражі» (вперше на пристрої — просто запам'ятовуємо наявне) */
 function cosNews(){
   const now=gUnused().map(m=>m.id),seen=lsJ('qw-gar-seen',null);lsJset('qw-gar-seen',now);if(!seen)return;
-  const nw=now.filter(k=>!seen.includes(k));if(!nw.length)return;
-  showSnack(LG(nw.length>1?`${nw.length} нові жетони в Гаражі`:'Новий жетон у Гаражі',nw.length>1?`${nw.length} new tokens in your Garage`:'New token in your Garage'));buzz([20,40,20]);
+  const nw=now.filter(k=>!seen.includes(k));if(!nw.length)return;tokFX(nw);
+}
+/* жетон у HUD: ромб із числом — вхід у Гараж, поки є невикористані жетони */
+function htk(){const e=$('htk');if(!e)return;let n=0;try{n=gUnused().length}catch(x){}
+  e.hidden=!n;$('htkN').textContent=n;e.setAttribute('aria-label',LG('Жетони в Гаражі','Tokens in your Garage')+': '+n)}
+/* анімація «Новий жетон»: ромб перевертається й лягає з L-дужками, під ним рубіж і кнопка в Гараж */
+function tokFX(ids){
+  const n=ids.length,m=GMILES.find(x=>x.id===ids[ids.length-1]),tot=gUnused().length;
+  const why=m.lv?LG('Рубіж: рівень '+m.lv,'Milestone: level '+m.lv):LG('Рубіж: нітро-серія '+m.st+' днів','Milestone: '+m.st+'-day nitro streak');
+  const h=n>1?LG(n+' нові жетони',n+' new tokens'):LG('Новий жетон','New token');
+  const d=fxOpen('tk',`<div class="tkt"><div class="band"></div><i></i><i></i><i></i><i></i><span class="tdm"><i></i><b>${tot}</b></span><small>${LG('Бонус','Bonus')}</small><b class="tkh">${esc(h)}</b><span class="tkw">${esc(why)}</span><button class="tgo">${LG('У Гараж','To Garage')} ›</button></div>`,6000,false);
+  buzz([20,40,20]);fxT.push(setTimeout(()=>{buzz([10,30,60]);replay($('htk'),'pop')},520));
+  d.querySelector('.tgo').onclick=()=>{fxClose();buzz(8);openView('tokens','fromR')};
 }
 setTimeout(()=>{if(!lsJ('qw-gar-seen',null))lsJset('qw-gar-seen',gUnused().map(m=>m.id))},0);
 
@@ -3563,7 +3604,7 @@ function coStep(){
   if(view==='list'&&!lsGet(OK.check)){const cb=document.querySelector('#act .it:not(.dn) .cb');if(cb)return {k:'check',t:cb,txt:T('cCheck'),fx:false}}
   if(view==='list'&&lsGet(OK.check)&&!lsGet(OK.rank)){const rk=coPick&&document.querySelector('#act .it.on:not(.dn) .rk');if(rk)return {k:'rank',t:rk,txt:T('cRank2'),fx:false,row:1};const r=document.querySelector('#act .it:not(.dn)');if(r)return {k:'rank',t:r,txt:T('cRank1'),fx:false,row:1,p1:1}}
   if(view==='list'&&lsGet(OK.rank)&&!lsGet(OK.back))return {k:'back',t:$('dockBtn'),txt:T('cBack'),fx:true,up:true};
-  if(view==='home'&&lsGet(OK.check)&&!lsGet(OK.av))return {k:'av',t:$('hav'),txt:T('cAv'),fx:true,ok:true};
+  if(view==='home'&&lsGet(OK.check)&&!lsGet(OK.av))return {k:'av',t:$('hav'),txt:T('cAv'),fx:true};
   if(view==='profile'&&lsGet(OK.check)&&!SY.user&&!SY.pending&&!lsGet(OK.psign)){const g=$('gIn');if(g)return {k:'psign',t:g,txt:T('cPSign'),fx:false}}
   if(view==='profile'&&lsGet(OK.check)&&(SY.user||lsGet(OK.psign))&&!lsGet(OK.mine)&&!lsGet(OK.pback))return {k:'pback',t:$('dockBtn'),txt:T('cPBack'),fx:true,up:true};
   if(view==='home'&&lsGet(OK.av)&&!SY.user&&!SY.pending&&!lsGet(OK.sign)&&!lsGet(OK.psign)&&S.log.length>=3)return {k:'sign'};
